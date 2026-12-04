@@ -12,7 +12,7 @@ function touchAusUrl(): Touch | null {
   const u = new URL(window.location.href);
   const q = u.searchParams;
   const t: Touch = {};
-  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "ref"]) {
+  for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id", "ref", "k"]) {
     const v = q.get(k);
     if (v) t[k] = v.slice(0, 120);
   }

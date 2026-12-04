@@ -15,6 +15,8 @@ export type Touch = {
   gclid?: boolean;
   ttclid?: boolean;
   ref?: string;
+  /** Kampagnen-Code (Tracking-Link/QR aus Vertriebskader /admin/kanaele) */
+  k?: string;
   referrer?: string;
   landing?: string;
   at?: string;
