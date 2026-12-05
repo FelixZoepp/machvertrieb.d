@@ -4,7 +4,7 @@
 export const WEBINAR = {
   titel: "Wie du im Vertrieb 120.000 € im Jahr verdienen kannst",
   /** Fester Termin, ISO mit Zeitzone, z. B. "2026-12-17T19:00:00+01:00". null = „Termin folgt“. */
-  start: null as string | null,
+  start: "2027-01-10T19:00:00+01:00" as string | null,
   dauerMin: 60,
   /** Fester Zoom-Link, erscheint nur auf der Danke-Seite. "" = Zugang kommt telefonisch. */
   zoomLink: "",
