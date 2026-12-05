@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Pfeil } from "./icons";
 
 export function LogoMark({ className = "logo__mark" }: { className?: string }) {
@@ -18,6 +19,9 @@ export function Logo() {
 }
 
 export function Header() {
+  // Webinar-Seite hat einen eigenen, roten Kopf
+  const pfad = usePathname();
+  if (pfad?.startsWith("/webinar")) return null;
   return (
     <>
       <header className="header">

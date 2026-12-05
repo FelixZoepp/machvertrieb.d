@@ -38,12 +38,13 @@ export async function POST(req: NextRequest) {
     verfuegbar_ab: b.verfuegbar_ab || null,
     einwilligung: b.einwilligung === true,
     quelle,
-    quelle_detail: job ? `${detail} · Stelle: ${job.title} (${job.ort})` : detail,
+    quelle_detail: b.webinar === true ? `${detail} · Karriere-Webinar` : job ? `${detail} · Stelle: ${job.title} (${job.ort})` : detail,
     quiz: { ...(b.quiz as object), stelle_firma: job?.company ?? null },
     tracking: { ...tracking, user_agent: req.headers.get("user-agent")?.slice(0, 200) ?? null },
     // Kampagnen-Code aus Tracking-Link/QR (?k=…) → Kanal + Kampagne in Vertriebskader
     kampagne: String(tracking.last?.k ?? tracking.first?.k ?? "").slice(0, 60) || null,
-    kanal: tracking.last?.fbclid || tracking.first?.fbclid ? "meta_ads" : "machvertrieb",
+    // Webinar-Anmeldung → Kanal Karriere-Webinar (Kampagnen-Code hat weiter Vorrang)
+    kanal: b.webinar === true ? "karriere_webinar" : tracking.last?.fbclid || tracking.first?.fbclid ? "meta_ads" : "machvertrieb",
     herkunft_seite: `machvertrieb.de${typeof b.seite === "string" ? b.seite.slice(0, 150) : ""}`,
   };
 
