@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { AnmeldeDialog, AnmeldeKnopf, Countdown } from "@/components/webinar";
-import { IcBolt, IcCalendar, IcCar, IcCheck, IcPhone, IcPlay, IcTarget, IcTrend, IcUsers, IcWallet, IcX } from "@/components/icons";
+import { IcBolt, IcBriefcase, IcCalendar, IcCar, IcCheck, IcHandshake, IcHome, IcPhone, IcPlay, IcShield, IcTarget, IcTrend, IcUsers, IcWallet, IcX } from "@/components/icons";
 import { WEBINAR, terminText } from "@/lib/webinar";
 import felix from "../../../public/img/felix.jpg";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 // Aufbau wie ein klassisches Webinar-Funnel (Hero mit Ticket, 3 Inhalts-Karten, Bonus, Speaker, Für wen/nicht, Abschluss),
-// Inhalte über Felix, Stil: Liquid Glass in Vertriebskader-Rot.
+// Inhalte über Felix, Stil: Liquid Glass in Gold (wie die übrige Seite, Felix 14.12.).
 
 const KARTEN = [
   {
@@ -41,6 +41,47 @@ const BONUS = [
   "Woran du seriöse Vertriebe erkennst – und wo du nie anfangen solltest",
   "Wie du deine ersten Gespräche führst, ohne aufdringlich zu sein",
   "Fragerunde live: Stell Felix deine Fragen direkt",
+];
+
+// Felix 14.12.: mehr darauf eingehen, welches Modell passt, wer der richtige Vertrieb ist und dass es schwarze Schafe gibt
+const MODELLE = [
+  {
+    i: <IcBolt />, tag: "Viele kleine Provisionen", t: "Schnelle Abschlüsse, viele Gespräche",
+    p: "Zum Beispiel Glasfaser oder Strom & Gas: kurze Gespräche, oft an der Haustür, viele Abschlüsse pro Woche. Du siehst schnell, ob es läuft.",
+    passt: ["Du redest gern und viel", "Du willst schnell Ergebnisse sehen", "Ein Nein wirft dich nicht um"],
+  },
+  {
+    i: <IcHome />, tag: "Wenige große Provisionen", t: "Weniger Abschlüsse, dafür größere",
+    p: "Zum Beispiel Photovoltaik, Immobilien oder Finanzen: Termine mit Vorbereitung, längere Beratung, weniger Abschlüsse – jeder einzelne zählt mehr.",
+    passt: ["Du berätst gern in Ruhe", "Du kannst dich in ein Produkt einarbeiten", "Du hältst längere Durststrecken aus"],
+  },
+  {
+    i: <IcShield />, tag: "Angestellt", t: "Fixum + Provision",
+    p: "Ein festes Grundgehalt gibt dir Sicherheit, die Provision kommt obendrauf. Dafür meist feste Zeiten und Abläufe.",
+    passt: ["Du willst planbar starten", "Du brauchst ein festes Einkommen ab Monat eins", "Du magst klare Strukturen"],
+  },
+  {
+    i: <IcBriefcase />, tag: "Selbstständig", t: "Handelsvertreter",
+    p: "Du arbeitest auf eigene Rechnung, meist mit höherer Provision und freier Zeiteinteilung – aber ohne festes Gehalt.",
+    passt: ["Du hast etwas Rücklage", "Du organisierst dich gern selbst", "Du willst nach oben keine Grenze"],
+  },
+];
+
+const GUTER_VERTRIEB = [
+  "Du zahlst nichts – keine Startgebühr, keine Schulungspakete, keine Lizenzen",
+  "Es gibt eine echte Einarbeitung und jemanden, der deine ersten Termine begleitet",
+  "Die Provision steht schriftlich im Vertrag, bevor du anfängst",
+  "Dir wird offen erklärt, was bei Stornos passiert",
+  "Du darfst vorher einen Probetag machen und echte Kollegen kennenlernen",
+  "Du verdienst an verkauften Produkten, nicht am Anwerben neuer Leute",
+];
+const SCHWARZE_SCHAFE = [
+  "Du sollst erst Geld zahlen – für Start, Schulung, Material oder ein „Paket“",
+  "Das große Geld gibt es vor allem, wenn du neue Leute anwirbst",
+  "Man verspricht dir Summen, kann sie aber nicht belegen",
+  "Du sollst sofort unterschreiben, ohne Bedenkzeit",
+  "Provision und Stornoregeln stehen nirgends schriftlich",
+  "Nach der Unterschrift ist niemand mehr für dich da",
 ];
 
 const SAEULEN = [
@@ -166,6 +207,56 @@ export default function WebinarSeite() {
             <p>Beispielrechnung. Höhe der Provision und Abschlussquote hängen vom Vertrieb, der Branche und deinem Einsatz ab.</p>
           </div>
         </div>
+      </section>
+
+      {/* ============ WELCHES MODELL ============ */}
+      <section className="wb-section wrap">
+        <div className="wb-kopf">
+          <span className="wb-tag">Welches Modell passt zu dir?</span>
+          <h2>Vertrieb ist nicht gleich <span className="serif">Vertrieb.</span></h2>
+          <p className="wb-lead wb-kopf__lead">
+            Die meisten scheitern nicht am Verkaufen, sondern am falschen Modell. Wer lieber in Ruhe berät, geht an der Haustür kaputt – und
+            umgekehrt. Im Webinar gehen wir durch, welches Modell zu dir passt.
+          </p>
+        </div>
+        <div className="wb-modelle">
+          {MODELLE.map((m, n) => (
+            <article key={m.tag} className="wb-modell" data-reveal style={{ ["--d" as string]: `${n * 80}ms` }}>
+              <div className="wb-modell__kopf"><i>{m.i}</i><span>{m.tag}</span></div>
+              <h3>{m.t}</h3>
+              <p>{m.p}</p>
+              <small>Passt zu dir, wenn …</small>
+              <ul>{m.passt.map((x) => <li key={x}><IcCheck />{x}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ============ DER RICHTIGE VERTRIEB / SCHWARZE SCHAFE ============ */}
+      <section className="wb-section wrap">
+        <div className="wb-kopf">
+          <span className="wb-tag">Der richtige Vertrieb</span>
+          <h2>Es gibt großartige Vertriebe – und <span className="serif">schwarze Schafe.</span></h2>
+          <p className="wb-lead wb-kopf__lead">
+            Das Modell kann noch so gut passen: Beim falschen Unternehmen verlierst du Zeit, Nerven und im schlimmsten Fall Geld. Daran
+            erkennst du den Unterschied – schon vor dem ersten Arbeitstag.
+          </p>
+        </div>
+        <div className="wb-passt">
+          <div className="wb-passt__spalte wb-passt__spalte--ja" data-reveal="links">
+            <h3><span><IcHandshake /></span>Daran erkennst du einen guten Vertrieb</h3>
+            <ul>{GUTER_VERTRIEB.map((p) => <li key={p}><IcCheck />{p}</li>)}</ul>
+          </div>
+          <div className="wb-passt__spalte wb-passt__spalte--warnung" data-reveal="rechts">
+            <h3><span><IcX /></span>Finger weg, wenn …</h3>
+            <ul>{SCHWARZE_SCHAFE.map((p) => <li key={p}><IcX />{p}</li>)}</ul>
+          </div>
+        </div>
+        <p className="wb-fazit" data-reveal>
+          <b>Genau das klären wir vorher mit dir.</b> Im Kennenlerngespräch schauen wir gemeinsam, welches Modell zu dir passt und welche
+          Vertriebe dafür in Frage kommen – damit dein erster Tag nicht dein letzter wird.
+        </p>
+        <AnmeldeKnopf zentriert />
       </section>
 
       {/* ============ BONUS ============ */}
