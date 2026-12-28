@@ -3,7 +3,10 @@ import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
 
+export type ArtikelVideo = { src: string; bild: string; titel: string; sekunden: number; kapitel: { t: number; text: string }[] };
+
 export type Artikel = {
+  video?: ArtikelVideo;
   slug: string;
   title: string;
   description: string;
@@ -64,9 +67,11 @@ export function alleArtikel(): Artikel[] {
     .map((f) => {
       const raw = fs.readFileSync(path.join(DIR, f), "utf8");
       const { data, content } = matter(raw);
-      const { html, toc } = render(content);
+      // Betrag und €-Zeichen nie auf zwei Zeilen trennen
+      const { html, toc } = render(content.replace(/(\d) €/g, "$1\u00a0€"));
       const words = content.split(/\s+/).length;
       return {
+        video: data.video as ArtikelVideo | undefined,
         slug: f.replace(/\.md$/, ""),
         title: String(data.title ?? ""),
         description: String(data.description ?? ""),

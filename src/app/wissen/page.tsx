@@ -25,7 +25,9 @@ export default function Wissen() {
           <div className="grid grid--3" style={{ marginTop: 0 }}>
             {liste.map((a) => (
               <Link key={a.slug} href={`/wissen/${a.slug}`} className="card artikel-karte">
-                <span className="kat">{a.category} · {a.minuten} Min.</span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                {a.video && <img className="artikel-karte__bild" src={a.video.bild} alt="" width={1280} height={720} loading="lazy" />}
+                <span className="kat">{a.category} · {a.video ? "Mit Video" : `${a.minuten} Min.`}</span>
                 <h2 className="h3" style={{ fontSize: 20, lineHeight: 1.25 }}>{a.title}</h2>
                 <p>{a.description}</p>
                 <span className="mehr">Weiterlesen →</span>

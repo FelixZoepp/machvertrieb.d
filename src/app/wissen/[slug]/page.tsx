@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { alleArtikel, artikel } from "@/lib/wissen";
 import { Faq, JsonLd, faqSchema } from "@/components/faq";
 import { Pfeil } from "@/components/icons";
+import { ArtikelVideo } from "@/components/artikel-video";
 import { SITE } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -19,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: a.description,
     keywords: a.keywords,
     alternates: { canonical: `/wissen/${a.slug}` },
-    openGraph: { type: "article", images: ["/opengraph-image.png"], title: a.title, description: a.description, url: `${SITE.url}/wissen/${a.slug}`, publishedTime: a.date },
+    openGraph: { type: "article", images: [a.video?.bild ?? "/opengraph-image.png"], title: a.title, description: a.description, url: `${SITE.url}/wissen/${a.slug}`, publishedTime: a.date },
   };
 }
 
@@ -45,6 +46,13 @@ export default async function ArtikelSeite({ params }: { params: Promise<{ slug:
           ],
         }}
       />
+      {a.video && (
+        <JsonLd data={{
+          "@context": "https://schema.org", "@type": "VideoObject", name: a.video.titel, description: a.description, inLanguage: "de-DE",
+          thumbnailUrl: [`${SITE.url}${a.video.bild}`], contentUrl: `${SITE.url}${a.video.src}`, uploadDate: `${a.date}T12:00:00+01:00`,
+          duration: `PT${Math.floor(a.video.sekunden / 60)}M${a.video.sekunden % 60}S`, publisher: { "@id": `${SITE.url}/#org` },
+        }} />
+      )}
       {a.faq.length > 0 && <JsonLd data={faqSchema(a.faq)} />}
       <header className="artikel-kopf">
         <div className="wrap">
@@ -53,8 +61,10 @@ export default async function ArtikelSeite({ params }: { params: Promise<{ slug:
           <div className="artikel-meta">
             <span className="chip chip--y">{a.category}</span>
             <span className="chip">{a.minuten} Min. Lesezeit</span>
+            {a.video && <span className="chip">Mit Video</span>}
             <span className="chip">Stand: {datum(a.date)}</span>
           </div>
+          {a.video && <ArtikelVideo v={a.video} />}
           {a.summary && <div className="kurz"><strong>Kurz beantwortet</strong>{a.summary}</div>}
         </div>
       </header>
