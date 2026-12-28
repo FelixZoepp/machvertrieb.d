@@ -54,7 +54,7 @@ export async function POST(req: NextRequest) {
     // Kampagnen-Code aus Tracking-Link/QR (?k=…) → Kanal + Kampagne in Vertriebskader
     kampagne: String(tracking.last?.k ?? tracking.first?.k ?? "").slice(0, 60) || null,
     // Webinar-Anmeldung → Kanal Karriere-Webinar (Kampagnen-Code hat weiter Vorrang)
-    kanal: b.webinar === true ? "karriere_webinar" : tracking.last?.fbclid || tracking.first?.fbclid ? "meta_ads" : "machvertrieb",
+    kanal: b.webinar === true ? "karriere_webinar" : tracking.last?.fbclid || tracking.first?.fbclid ? "meta_ads" : vonFelixzoepp(tracking) ? "felixzoepp" : "machvertrieb",
     herkunft_seite: `machvertrieb.de${typeof b.seite === "string" ? b.seite.slice(0, 150) : ""}`,
   };
 
@@ -94,4 +94,11 @@ async function fotoSpeichern(foto: unknown, url: string, key: string): Promise<s
     console.error("Foto-Upload fehlgeschlagen", e);
   }
   return null;
+}
+
+/** Kam der Bewerber über Felix' Webseite (Verweis oder utm_source)? */
+function vonFelixzoepp(t: Tracking): boolean {
+  return [t.last, t.first].some(
+    (x) => /^https?:\/\/([a-z0-9-]+\.)*felixzoepp\.de(\/|$)/i.test(String(x?.referrer ?? "")) || /felixzoepp/i.test(String(x?.utm_source ?? "")),
+  );
 }
