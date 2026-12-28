@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { IcWallet } from "@/components/icons";
 import { SzBaum, SzSchutz, SzStrasse, SzTelefon, SzTermine, SzUebergabe } from "@/components/szenen";
 
@@ -12,11 +12,25 @@ const ARTEN = [
   { t: "Später: Dein eigenes Team", p: "Wer gut ist und andere mitzieht, baut ein Team auf und verdient an den Ergebnissen seiner Leute mit.", geld: "Du verdienst am Team mit", S: SzBaum },
 ];
 
-// Vertriebsarten zum Durchklicken: links die Liste, rechts die Bühne. Wechselt von selbst, bis jemand klickt. Am Handy klappt die Szene unter dem Punkt auf.
+// Vertriebsarten zum Durchklicken: links die Liste, rechts die Bühne. Wechselt von selbst, bis jemand klickt. Am Handy liegen alle Arten als Kartenstapel da: Beim Scrollen schiebt sich die nächste Karte über die vorige (reines CSS, position: sticky).
 export function ArtenWahl() {
   const ref = useRef<HTMLDivElement>(null);
   const [aktiv, setAktiv] = useState(0);
   const [auto, setAuto] = useState(false);
+  // Handy: jede Szene startet erst, wenn ihre Karte ins Bild kommt
+  const [gesehen, setGesehen] = useState<number[]>([]);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !matchMedia("(max-width: 900px)").matches) return;
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const n = Array.from(el.children).indexOf(e.target);
+      setGesehen((g) => [...g, n]);
+    }), { threshold: 0.35 });
+    Array.from(el.children).forEach((k) => io.observe(k));
+    return () => io.disconnect();
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce), (max-width: 900px)").matches) return;
@@ -37,10 +51,10 @@ export function ArtenWahl() {
     <div data-reveal>
     <div ref={ref} className={`aw${auto ? " aw--auto" : ""}`}>
       {ARTEN.map(({ t, p, geld, S }, i) => (
-        <div key={t} className={`aw__punkt${i === aktiv ? " an" : ""}`}>
-          <h3><button type="button" aria-expanded={i === aktiv} aria-controls={`art-${i}`} onClick={() => setAktiv(i)}><span>{t}</span><i /></button></h3>
+        <div key={t} className={`aw__punkt${i === aktiv ? " an" : ""}`} style={{ "--n": i } as CSSProperties}>
+          <h3><button type="button" aria-expanded={i === aktiv} aria-controls={`art-${i}`} onClick={() => setAktiv(i)}><span>{t}</span><i data-nr={`${i + 1}/${ARTEN.length}`} /></button></h3>
           <div className="aw__inhalt" id={`art-${i}`}><div><p>{p}</p><div className="aw__geld"><IcWallet />{geld}</div></div></div>
-          <div className="aw__szene">{i === aktiv && <S />}</div>
+          <div className="aw__szene">{(i === aktiv || gesehen.includes(i)) && <S />}</div>
         </div>
       ))}
     </div>

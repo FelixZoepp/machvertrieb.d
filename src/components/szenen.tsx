@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { IcBell, IcBriefcase, IcCalendar, IcCar, IcCheck, IcClock, IcFile, IcHome, IcPhone, IcPin, IcPlay, IcShield, IcStar, IcSun, IcUser, IcUsers, IcWallet, IcX } from "@/components/icons";
+import { IcBell, IcBriefcase, IcCalendar, IcCheck, IcClock, IcFile, IcHome, IcPhone, IcPin, IcPlay, IcShield, IcStar, IcUser, IcUsers, IcWallet, IcX } from "@/components/icons";
 
 // Eigene, animierte Grafiken statt wiederkehrender 3D-Symbole. Jede Szene kommt auf der Seite genau einmal vor.
 // Namen, Zeiten und Beträge sind Beispiele.
@@ -60,8 +60,12 @@ export function SzKurve() {
 export function SzZiele() {
   return (
     <ul className="sz sz-ziele" aria-hidden="true">
-      {([[<IcCar key="a" />, "Eigenes Auto", 100], [<IcHome key="b" />, "Eigene Wohnung", 72], [<IcSun key="c" />, "Urlaub ohne Rechnen", 46]] as const).map(([ic, t, p], i) => (
-        <li key={t} style={v({ "--i": i, "--w": `${p}%` })}><i>{ic}</i><div><b>{t}</b><span><u /></span></div>{p === 100 && <em><IcCheck /></em>}</li>
+      {([["porsche", "Eigenes Auto", 100, "50% 78%"], ["penthouse", "Eigene Wohnung", 72, "50% 70%"], ["malediven", "Urlaub ohne Rechnen", 46, "60% 45%"]] as const).map(([bild, t, p, pos], i) => (
+        <li key={t} style={v({ "--i": i, "--w": `${p}%` })}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`/img/ziele/${bild}.webp`} alt="" loading="lazy" style={{ objectPosition: pos }} />
+          <div><b>{t}</b><span><u /></span></div>{p === 100 && <em><IcCheck /></em>}
+        </li>
       ))}
     </ul>
   );
@@ -69,8 +73,12 @@ export function SzZiele() {
 export function SzTeam() {
   return (
     <div className="sz sz-team" aria-hidden="true">
-      <div className="ring ring--1"><i><b>MK</b></i><i><b>JS</b></i><i><b>AL</b></i></div>
-      <div className="ring ring--2"><i><b>TB</b></i><i><b>LW</b></i><i><b>DH</b></i><i><b>SR</b></i></div>
+      {[[1, 6, 4], [2, 5, 7, 8]].map((g, r) => (
+        <div key={r} className={`ring ring--${r + 1}`}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          {g.map((n, k) => <i key={n}><b><img src={`/img/gesichter/g${n}.webp`} alt="" width={96} height={96} loading="lazy" style={v({ "--i": k + r * 3 })} /></b></i>)}
+        </div>
+      ))}
       <strong>Du</strong>
     </div>
   );
