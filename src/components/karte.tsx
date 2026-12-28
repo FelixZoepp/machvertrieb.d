@@ -66,7 +66,7 @@ export function Karte() {
             {staedte.map((c) => (
               <circle key={c.n} cx={c.x} cy={c.y} r={aktiv === "s:" + c.n ? 5.5 : 3.6} style={{ transitionDelay: `${0.9 + (c.i % 40) * 0.025}s` }}
                 onPointerEnter={() => setAktiv("s:" + c.n)} onPointerLeave={() => setAktiv((a) => (a === "s:" + c.n ? null : a))} onClick={() => setAktiv("s:" + c.n)}>
-                <title>{c.n}: Vermittlung möglich</title>
+                <title>{`${c.n}: Vermittlung möglich`}</title>
               </circle>
             ))}
           </g>
