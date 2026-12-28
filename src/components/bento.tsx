@@ -6,8 +6,8 @@ import { IcBolt, IcCalendar, IcCheck, IcClock, IcHandshake, IcUsers } from "@/co
 // (Aufbau wie Vertriebskader/Litschi). Alle Beträge sind als Beispiel gekennzeichnet.
 const POSTEN = [
   { t: "Glasfaser", n: 24, je: 180 },
-  { t: "Strom & Gas", n: 18, je: 95 },
-  { t: "Photovoltaik", n: 4, je: 1450 },
+  { t: "Strom & Gas", n: 12, je: 160 },
+  { t: "Photovoltaik", n: 3, je: 2000 },
 ];
 const SUMME = POSTEN.reduce((s, p) => s + p.n * p.je, 0);
 const eur = (n: number) => `${n.toLocaleString("de-DE")} €`;
@@ -49,7 +49,7 @@ export function Bento() {
             <div className="bx__summe"><small>Dein Monat</small><b><Zaehler wert={SUMME} nach=" €" /></b></div>
           </div>
           </div>
-          <div className="bx__push"><i><IcCheck /></i><span><b>Abschluss bestätigt</b><small>PV-Anlage · Beispiel</small></span><strong>+{eur(1450)}</strong></div>
+          <div className="bx__push"><i><IcCheck /></i><span><b>Abschluss bestätigt</b><small>PV-Anlage · Beispiel</small></span><strong>+{eur(2000)}</strong></div>
         </div>
       </article>
 

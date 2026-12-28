@@ -269,7 +269,7 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
             <small>Beispielrechnung · {r.b.label}</small>
             <div className="fu__formel"><div><b>{r.anzahl}</b><span>{r.anzahl === 1 ? r.b.einzahl : r.b.mehrzahl}</span></div><i>×</i><div><b>{eur(r.b.provision)}</b><span>Provision</span></div></div>
             <div className="fu__summe"><span>Dein Monat</span><b><Zaehler wert={r.summe} dauer={900} nach=" €" /></b></div>
-            <ul><li><IcCheck />Das sind {r.takt}</li><li><IcCheck />Dafür brauchst du etwa {r.gespraeche} {r.b.gespraech} im Monat</li></ul>
+            <ul><li><IcCheck />Das {r.anzahl === 1 ? "ist" : "sind"} {r.takt}</li><li><IcCheck />Dafür brauchst du etwa {r.gespraeche} {r.b.gespraech} im Monat</li></ul>
           </div>
           <p className="fu__satz">{r.sportlich ? <><b>Ehrlich gesagt: sehr sportlich.</b> Für {eur(ziel)} passt eine Branche mit größeren Provisionen besser, zum Beispiel Photovoltaik.</> : r.b.satz}</p>
           <button type="button" className="btn btn--gold quiz__weiter" onClick={() => nimmBranche(branche)}>{r.b.label} reizt mich <Pfeil /></button>
