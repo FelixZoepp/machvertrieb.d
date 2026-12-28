@@ -5,13 +5,13 @@ import { STIMMEN } from "@/lib/stimmen";
 import { Faq, JsonLd, faqSchema } from "@/components/faq";
 import { ArtenWahl } from "@/components/arten-wahl";
 import { SzAnruf, SzAnzeigen, SzAngebote, SzFrage, SzGehalt, SzKurve, SzSchicht, SzTeam, SzVertroestet, SzVideo, SzZiele } from "@/components/szenen";
+import { FelixFilm, VorherNachher } from "@/components/felix-story";
 import { Bento } from "@/components/bento";
 import { VermittlungScreen } from "@/components/vermittlung-screen";
 import { Karte } from "@/components/karte";
 import { LogoLeiste } from "@/components/logo-leiste";
 import { Zaehler } from "@/components/zaehler";
-import { GoldIcon } from "@/components/gold-icon";
-import { IcArrow, IcBolt, IcBuilding, IcCap, IcCar, IcCheck, IcClock, IcPhone, IcPlay, IcX, Pfeil } from "@/components/icons";
+import { IcCheck, IcPlay, IcX, Pfeil } from "@/components/icons";
 import felix from "../../public/img/felix.jpg";
 
 const PROBLEME: { S: () => React.ReactNode; t: string; p: string }[] = [
@@ -39,32 +39,6 @@ const KRITERIEN = [
   { t: "Provisionen, die wirklich kommen", p: "Klares Modell, pünktliche Abrechnung. Vor dem Start weißt du, wofür du wie viel bekommst." },
   { t: "Echte Einarbeitung", p: "Mitlaufen, Schulungen, feste Ansprechpartner. Kein Sprung ins kalte Wasser." },
   { t: "Leute, die bleiben", p: "Wir schauen, wie lange Leute bei einem Partner bleiben. Hohe Fluktuation fliegt raus." },
-];
-
-// Laufbahn-Fotos: nur echte Fotos von Felix (public/img/laufbahn/). Erstes Medium = großes Bild, weitere = kleine Bilder.
-type Medium = { src: string; alt: string; pos?: string; video?: string; text?: string };
-const STORY: { i: React.ReactNode; j: string; t: string; p: string; medien?: Medium[] }[] = [
-  { i: <IcBolt />, j: "2018", t: "„Aus mir wird nichts.“", p: "Schlechte Noten, jeden Tag gezockt, kein Plan. Ich habe mir selbst gesagt, dass aus mir nichts wird.",
-    medien: [{ src: "/img/laufbahn/2018.jpg", alt: "Felix als Jugendlicher", pos: "50% 12%" }] },
-  { i: <IcCap />, j: "2021", t: "Studium. Gezwungenermaßen.", p: "Nebenbei mit Freunden versucht, Geld zu verdienen: Social-Media-Beiträge, Videokurse für 50 €. Eineinhalb Jahre rumgedümpelt, ohne dass wirklich was hängen blieb.",
-    medien: [{ src: "/img/laufbahn/2021.jpg", alt: "Felix' bester Freund am Schreibtisch im ersten gemeinsamen Setup", text: "Mein bester Freund bei unserem ersten Setup", pos: "50% 40%" }] },
-  { i: <IcPhone />, j: "Der Wendepunkt", t: "Nur noch eins: verkaufen lernen.", p: "Im dritten Monat zum ersten Mal 10.000 € in einem Monat. Danach den ersten Vertrieb aus dem Kinderzimmer aufgebaut.",
-    medien: [{ src: "/img/laufbahn/wendepunkt.jpg", alt: "Felix in seinem Zimmer", pos: "50% 30%" }, { src: "/img/laufbahn/anzug.jpg", alt: "Felix im weißen Hemd", pos: "50% 25%" }] },
-  { i: <IcClock />, j: "2022 bis 2024", t: "14 Stunden am Tag. Fast pleite.", p: "Erstes Büro, ein kleiner Raum. Vom 500-€-Passat, der auseinandergefallen ist, zum ersten Arteon. Sechs Vollzeitkräfte und trotzdem fast pleite.",
-    medien: [
-      { src: "/img/laufbahn/passat.jpg", alt: "Der alte Passat in der Tiefgarage", text: "Der 500-€-Passat", pos: "50% 70%" },
-      { src: "/img/laufbahn/arteon.jpg", alt: "Felix' Auto bei Nacht", pos: "50% 75%" },
-    ] },
-  { i: <IcBuilding />, j: "Ende 2024", t: "Nicht aufgegeben.", p: "Neues Büro mit 130 Quadratmetern. 2025 ein gutes Jahr, 2026 ein noch besseres.",
-    medien: [
-      { src: "/img/laufbahn/buero.jpg", alt: "Lobby unseres Bürogebäudes in Berlin mit dem Zoepp-Regiestuhl", pos: "50% 48%" },
-
-    ] },
-  { i: <IcCar />, j: "Heute", t: "Porsche mit 23.", p: "Über 100 Kunden, sechsstellige Monatsumsätze, über 300.000 € in Coachings investiert. Diese Chance gebe ich mit machvertrieb.de weiter.",
-    medien: [
-      { src: "/img/laufbahn/porsche.jpg", alt: "Felix am Steuer seines Porsche", pos: "50% 55%" },
-      { src: "/img/laufbahn/heute.jpg", alt: "Felix Zoepp heute", pos: "50% 22%" },
-    ] },
 ];
 
 const FAQ = [
@@ -260,91 +234,30 @@ export default function Home() {
       </section>
 
       {/* ================= FELIX ================= */}
-      <section id="felix" className="section" style={{ overflow: "hidden" }}>
-        <div className="motiv motiv--adler" aria-hidden="true" style={{ opacity: 0.5 }} />
-        <div className="wrap">
-          <div className="felix-kopf">
-            <div className="felix__bild" data-reveal="links">
-              <Image src={felix} alt="Felix Zoepp" placeholder="blur" sizes="(max-width: 960px) 100vw, 40vw" />
-              <div className="felix__karte"><GoldIcon name="ziel" size={44} /><div><b>Felix Zoepp</b><small>Gründer Zoepp Consulting · Initiator von machvertrieb.de</small></div></div>
-            </div>
-            <div className="head" data-reveal="rechts" style={{ maxWidth: "none" }}>
-              <span className="tag">Wer dahinter steht</span>
-              <h2 className="h2">Vom Zocker im Kinderzimmer <span className="b">zum Porsche mit 23.</span></h2>
-              <p className="lead">Kein reicher Papa, keine guten Noten, kein Plan. Nur die Entscheidung, verkaufen zu lernen. Genau diese Chance will Felix mit machvertrieb.de an dich weitergeben.</p>
-              <div className="zahlen">
-                <div className="zahl"><b>3.<span> Monat</span></b><small>erstmals 10.000 € in einem Monat</small></div>
-                <div className="zahl"><b><Zaehler wert={103} /></b><small>Vertriebe arbeiten mit seinem System</small></div>
-                <div className="zahl"><b>300k<span>+</span></b><small>€ in Coachings investiert</small></div>
-                <div className="zahl"><b>23</b><small>Jahre alt</small></div>
-              </div>
-            </div>
+      <section id="felix" className="fs">
+        <div className="fs__kopf">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="fs__bild" src="/img/laufbahn/schreibtisch.webp" alt="Felix Zoepp am Schreibtisch in seinem Büro" loading="lazy" />
+          <div className="wrap fs__inhalt" data-reveal>
+            <span className="tag tag--dunkel">Wer dahintersteckt</span>
+            <h2>Vom Zocker im Kinderzimmer <span className="serif">zum Porsche mit 23.</span></h2>
+            <p>Kein reicher Papa, keine guten Noten, kein Plan. Nur die Entscheidung, verkaufen zu lernen. Genau diese Chance will Felix mit machvertrieb.de an dich weitergeben.</p>
+            <dl className="fs__zahlen">
+              <div><dt>3. Monat</dt><dd>erstmals 10.000 € in einem Monat</dd></div>
+              <div><dt><Zaehler wert={103} /></dt><dd>Vertriebe arbeiten mit seinem System</dd></div>
+              <div><dt>300.000 €+</dt><dd>in Coachings investiert</dd></div>
+            </dl>
           </div>
-
-          <ol className="reise" data-progress>
-            {STORY.map((s, k) => (
-              <li key={s.j} className={`reise__station${k % 2 ? " reise__station--rechts" : ""}${s.medien ? "" : " reise__station--ohne"}`}>
-                <span className="reise__punkt">{s.i}</span>
-                {s.medien && (
-                  <div className="reise__medien" data-reveal="zoom" data-tilt>
-                    <figure className="reise__haupt">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={s.medien[0].src} alt={s.medien[0].alt} loading="lazy" data-parallax="0.1" style={s.medien[0].pos ? { objectPosition: s.medien[0].pos } : undefined} />
-                      {s.medien[0].text && <figcaption>{s.medien[0].text}</figcaption>}
-                    </figure>
-                    {s.medien.slice(1, 2).map((m) => (
-                      <figure key={m.src} className="reise__neben">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={m.src} alt={m.alt} loading="lazy" style={m.pos ? { objectPosition: m.pos } : undefined} />
-                        {m.text && <figcaption>{m.text}</figcaption>}
-                      </figure>
-                    ))}
-                  </div>
-                )}
-                <div className="reise__text" data-reveal={k % 2 ? "links" : "rechts"}>
-                  <span className="reise__jahr">{s.j}</span>
-                  <h3>{s.t}</h3>
-                  <p>{s.p}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          {/* Erfolgswand: alle Medien im Originalformat (Hochformat), kein Beschnitt */}
-          <div className="wand">
-            <div className="wand__k wand__k--text" data-reveal="zoom">
-              <span className="tag">Was Vertrieb verändert</span>
-              <h3>Vom 500-€-Passat zum <span className="b">Porsche.</span></h3>
-              <p>Keine Erbschaft, kein Startkapital. Nur Telefon, Disziplin und jeden Tag dranbleiben.</p>
-            </div>
-            <div className="wand__k" data-reveal="zoom" style={{ ["--d" as string]: "60ms" }}>
-              <video src="/img/laufbahn/hustle.mp4" poster="/img/laufbahn/hustle-poster.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="Felix telefoniert im ersten Büro" />
-              <div className="wand__label"><span className="wand__live" />Alltag im ersten Büro</div>
-            </div>
-            <div className="wand__k" data-reveal="zoom" style={{ ["--d" as string]: "120ms" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/laufbahn/cockpit.jpg" alt="Ambientebeleuchtung im Auto bei Nacht" loading="lazy" />
-            </div>
-            <div className="wand__k" data-reveal="zoom" style={{ ["--d" as string]: "180ms" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/laufbahn/team-garage.jpg" alt="Felix mit Teammitglied vor den Firmenwagen" loading="lazy" />
-              <div className="wand__label">Das Team heute</div>
-            </div>
-            <div className="wand__k" data-reveal="zoom" style={{ ["--d" as string]: "240ms" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/laufbahn/uhren.jpg" alt="Zwei Uhren am Handgelenk" loading="lazy" />
-            </div>
-            <div className="wand__k" data-reveal="zoom" style={{ ["--d" as string]: "300ms" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/laufbahn/erfolg.jpg" alt="Felix vor dem Bürogebäude" loading="lazy" />
-            </div>
-            <div className="wand__k" data-reveal="zoom" style={{ ["--d" as string]: "360ms" }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/img/laufbahn/heute-2.jpg" alt="Felix im Büro" loading="lazy" />
-            </div>
+        </div>
+        <FelixFilm />
+        <div className="wrap fs__ende">
+          <VorherNachher />
+          <div data-reveal>
+            <h2 className="h2">Vom 500-€-Passat <span className="b">zum Porsche.</span></h2>
+            <p>Keine Erbschaft, kein Startkapital. Nur Telefon, Disziplin und jeden Tag dranbleiben.</p>
+            <Link href="/bewerben" className="btn btn--brand">Jetzt Vertrieb finden, der zu mir passt <Pfeil /></Link>
+            <small>Das ist Felix&apos; Weg, kein Einkommensversprechen.</small>
           </div>
-          <p className="hinweis" style={{ marginTop: 18 }}>Das ist Felix&apos; Weg, kein Einkommensversprechen.</p>
-          <div className="cta-zeile"><Link href="/bewerben" className="btn btn--brand">Jetzt Vertrieb finden, der zu mir passt <Pfeil /></Link></div>
         </div>
       </section>
 

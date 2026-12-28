@@ -5,6 +5,21 @@ import { usePathname } from "next/navigation";
 // Scroll-Reveal ([data-reveal]), Parallax ([data-parallax="0.2"]) und 3D-Tilt ([data-tilt]).
 export function Effekte() {
   const pfad = usePathname();
+  // Mobile CTA-Leiste erst zeigen, wenn der Einstieg weggescrollt ist, und am Seitenende wieder ausblenden
+  useEffect(() => {
+    const cta = document.querySelector<HTMLElement>(".mobil-cta");
+    if (!cta) return;
+    let raf = 0;
+    const lauf = () => {
+      raf = 0;
+      const rest = document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+      cta.classList.toggle("ist-da", window.scrollY > window.innerHeight * 0.75 && rest > 620);
+    };
+    const s = () => { if (!raf) raf = requestAnimationFrame(lauf); };
+    lauf();
+    window.addEventListener("scroll", s, { passive: true });
+    return () => { window.removeEventListener("scroll", s); cancelAnimationFrame(raf); };
+  }, [pfad]);
   useEffect(() => {
     const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const reveal = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
