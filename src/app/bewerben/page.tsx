@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Quiz } from "@/components/quiz";
+import { Funnel } from "@/components/funnel";
 import { JOBS } from "@/lib/jobs";
 
 export const metadata: Metadata = {
@@ -13,9 +13,7 @@ export default async function Bewerben({ searchParams }: { searchParams: Promise
   const job = stelle ? JOBS.find((j) => j.slug === stelle) : undefined;
   return (
     <div className="quiz-seite">
-      <div className="wrap">
-        <Quiz stelle={job?.slug} stelleTitel={job ? `${job.title}, ${job.ort}` : undefined} />
-      </div>
+      <Funnel stelle={job?.slug} stelleTitel={job ? `${job.title}, ${job.ort}` : undefined} />
     </div>
   );
 }
