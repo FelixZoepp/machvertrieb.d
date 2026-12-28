@@ -3,42 +3,35 @@ import Link from "next/link";
 import Image from "next/image";
 import { STIMMEN } from "@/lib/stimmen";
 import { Faq, JsonLd, faqSchema } from "@/components/faq";
+import { ArtenWahl } from "@/components/arten-wahl";
+import { SzAnruf, SzAnzeigen, SzAngebote, SzFrage, SzGehalt, SzKurve, SzSchicht, SzTeam, SzVertroestet, SzVideo, SzZiele } from "@/components/szenen";
 import { Bento } from "@/components/bento";
 import { VermittlungScreen } from "@/components/vermittlung-screen";
 import { Karte } from "@/components/karte";
 import { LogoLeiste } from "@/components/logo-leiste";
 import { Zaehler } from "@/components/zaehler";
-import { GoldIcon, type GoldIconName } from "@/components/gold-icon";
-import { IcArrow, IcBolt, IcBuilding, IcCap, IcCar, IcCheck, IcClock, IcPhone, IcPlay, IcWallet, IcX, Pfeil } from "@/components/icons";
+import { GoldIcon } from "@/components/gold-icon";
+import { IcArrow, IcBolt, IcBuilding, IcCap, IcCar, IcCheck, IcClock, IcPhone, IcPlay, IcX, Pfeil } from "@/components/icons";
 import felix from "../../public/img/felix.jpg";
 
-const PROBLEME: { icon: GoldIconName; t: string; p: string }[] = [
-  { icon: "wachstum", t: "Dein Gehalt hat einen Deckel", p: "Egal, wie viel du gibst: Am Monatsende steht immer dieselbe Zahl auf dem Konto." },
-  { icon: "kalender", t: "Der Schichtplan bestimmt dein Leben", p: "Wochenenden, Spätdienst, Feiertage. Freizeit gibt es, wenn der Plan es erlaubt." },
-  { icon: "trichter", t: "Du weißt nicht, wo du anfangen sollst", p: "Tausende Anzeigen, alle klingen gleich. Ohne Erfahrung fühlt sich jede Bewerbung wie Lotto an." },
-  { icon: "schild", t: "Angst, beim Falschen zu landen", p: "Schlechtes Produkt, Provision kommt nie, keiner bringt dir was bei. Davon hast du schon gehört." },
+const PROBLEME: { S: () => React.ReactNode; t: string; p: string }[] = [
+  { S: SzGehalt, t: "Dein Gehalt hat einen Deckel", p: "Egal, wie viel du gibst: Am Monatsende steht immer dieselbe Zahl auf dem Konto." },
+  { S: SzSchicht, t: "Der Schichtplan bestimmt dein Leben", p: "Wochenenden, Spätdienst, Feiertage. Freizeit gibt es, wenn der Plan es erlaubt." },
+  { S: SzAnzeigen, t: "Du weißt nicht, wo du anfangen sollst", p: "Tausende Anzeigen, alle klingen gleich. Ohne Erfahrung fühlt sich jede Bewerbung wie Lotto an." },
+  { S: SzVertroestet, t: "Angst, beim Falschen zu landen", p: "Schlechtes Produkt, Provision kommt nie, keiner bringt dir was bei. Davon hast du schon gehört." },
 ];
 
 const TRAUM = [
-  { icon: "wachstum" as GoldIconName, t: <>Der erste Monat, in dem du <span className="serif">mehr verdienst</span> als je zuvor.</>, p: "Im Vertrieb verdienst du an jedem Kunden mit. Wer dranbleibt und gut ausgebildet wird, sieht das irgendwann auf dem Konto." },
-  { icon: "ziel" as GoldIconName, t: <>Ziele, die plötzlich <span className="serif">realistisch</span> werden.</>, p: "Das eigene Auto. Die eigene Wohnung. Urlaub, ohne vorher dreimal zu rechnen. Für viele ist genau das der Grund, warum sie anfangen." },
-  { icon: "handschlag" as GoldIconName, t: <>Ein Team, das dich <span className="serif">mitzieht.</span></>, p: "Leute, die gewinnen wollen und dich pushen. Statt Kollegen, die dir sagen, dass sowieso nichts geht." },
+  { S: SzKurve, t: <>Der erste Monat, in dem du <span className="serif">mehr verdienst</span> als je zuvor.</>, p: "Im Vertrieb verdienst du an jedem Kunden mit. Wer dranbleibt und gut ausgebildet wird, sieht das irgendwann auf dem Konto." },
+  { S: SzZiele, t: <>Ziele, die plötzlich <span className="serif">realistisch</span> werden.</>, p: "Das eigene Auto. Die eigene Wohnung. Urlaub, ohne vorher dreimal zu rechnen. Für viele ist genau das der Grund, warum sie anfangen." },
+  { S: SzTeam, t: <>Ein Team, das dich <span className="serif">mitzieht.</span></>, p: "Leute, die gewinnen wollen und dich pushen. Statt Kollegen, die dir sagen, dass sowieso nichts geht." },
 ];
 
-const ARTEN: { icon: GoldIconName; t: string; p: string; geld: string }[] = [
-  { icon: "bewerber", t: "An der Haustür beraten", p: "Du bist in deinem Gebiet unterwegs, sprichst mit Haushalten über Glasfaser, Strom oder Solar und schließt direkt ab.", geld: "Viele Provisionen, jede Woche Geld" },
-  { icon: "handschlag", t: "Termine wahrnehmen und abschließen", p: "Du bekommst feste Termine mit Interessenten und konzentrierst dich nur aufs Beraten und Abschließen.", geld: "Weniger Kunden, dafür große Provisionen" },
-  { icon: "radar", t: "Interessenten finden, ohne zu verkaufen", p: "Du findest Leute mit Interesse und machst Termine für die Berater. Ideal zum Reinkommen.", geld: "Fester Betrag pro Termin" },
-  { icon: "telefon", t: "Am Telefon", p: "Du sprichst Interessenten am Telefon an, qualifizierst oder schließt direkt ab. Oft von zu Hause möglich.", geld: "Provision pro Abschluss oder Termin" },
-  { icon: "schild", t: "Kunden beraten: Versicherung & Finanzen", p: "Du hilfst Menschen bei Absicherung und Vorsorge. Manche Partner geben dir Bestandskunden zum Start.", geld: "Oft Fixum plus Provision" },
-  { icon: "wachstum", t: "Später: Dein eigenes Team", p: "Wer gut ist und andere mitzieht, baut ein Team auf und verdient an den Ergebnissen seiner Leute mit.", geld: "Du verdienst am Team mit" },
-];
-
-const WEGE: { icon: GoldIconName; z: string; t: string; p: string }[] = [
-  { icon: "chat", z: "2 Minuten online", t: "Fragen beantworten", p: "Wie willst du arbeiten, was willst du verdienen, wo wohnst du? Kein Lebenslauf, kein Anschreiben." },
-  { icon: "telefon", z: "Kennenlernen", t: "Wir rufen dich an", p: "Wir lernen dich kennen und schauen gemeinsam, welche Vertriebe wirklich zu dir passen." },
-  { icon: "cloud", z: "Online, ca. 1 Stunde", t: "Kostenlose Vorbereitung", p: "In unserer Masterclass lernst du das richtige Mindset und wie du im Gespräch überzeugst." },
-  { icon: "handschlag", z: "Du entscheidest", t: "Probetag und Start", p: "Passende Vertriebe melden sich bei dir. Du suchst dir aus, wo du zum Probetag gehst, und startest." },
+const WEGE: { S: () => React.ReactNode; z: string; t: string; p: string }[] = [
+  { S: SzFrage, z: "2 Minuten online", t: "Fragen beantworten", p: "Wie willst du arbeiten, was willst du verdienen, wo wohnst du? Kein Lebenslauf, kein Anschreiben." },
+  { S: SzAnruf, z: "Kennenlernen", t: "Wir rufen dich an", p: "Wir lernen dich kennen und schauen gemeinsam, welche Vertriebe wirklich zu dir passen." },
+  { S: SzVideo, z: "Online, ca. 1 Stunde", t: "Kostenlose Vorbereitung", p: "In unserer Masterclass lernst du das richtige Mindset und wie du im Gespräch überzeugst." },
+  { S: SzAngebote, z: "Du entscheidest", t: "Probetag und Start", p: "Passende Vertriebe melden sich bei dir. Du suchst dir aus, wo du zum Probetag gehst, und startest." },
 ];
 
 const KRITERIEN = [
@@ -122,12 +115,11 @@ export default function Home() {
             <h2 className="h2">Du gibst alles. <span className="b">Und es reicht trotzdem nicht.</span></h2>
             <p className="lead">Du kannst gut mit Menschen, bist fleißig und willst mehr. Aber in deinem Job geht es nicht voran.</p>
           </div>
-          <div className="features">
+          <div className="pb">
             {PROBLEME.map((x, k) => (
-              <div key={x.t} className="feature" data-reveal style={{ ["--d" as string]: `${k * 90}ms` }}>
-                <GoldIcon name={x.icon} size={96} />
-                <h3>{x.t}</h3>
-                <p>{x.p}</p>
+              <div key={x.t} className="pb__k" data-reveal={k % 2 ? "rechts" : "links"}>
+                <x.S />
+                <div><h3>{x.t}</h3><p>{x.p}</p></div>
               </div>
             ))}
           </div>
@@ -143,12 +135,11 @@ export default function Home() {
             <h2 className="h2">Was wäre, wenn sich deine Arbeit <span className="b">endlich lohnt?</span></h2>
             <p className="lead">Im Vertrieb gibt es keine Gehaltstabelle, die dich bremst. Was du verdienst, hängt an dir. Genau deshalb haben so viele, die heute ganz vorne sind, mal ganz ohne Erfahrung angefangen.</p>
           </div>
-          <div className="traum">
+          <div className="tb">
             {TRAUM.map((x, k) => (
-              <div key={k} className="traum__karte" data-reveal style={{ ["--d" as string]: `${k * 100}ms` }}>
-                <GoldIcon name={x.icon} size={72} />
-                <h3>{x.t}</h3>
-                <p>{x.p}</p>
+              <div key={k} className="tb__k" data-reveal="zoom" style={{ ["--d" as string]: `${k * 110}ms` }}>
+                <x.S />
+                <div><h3>{x.t}</h3><p>{x.p}</p></div>
               </div>
             ))}
           </div>
@@ -178,16 +169,7 @@ export default function Home() {
             <h2 className="h2">Viele Provisionen oder <span className="b">wenige große?</span></h2>
             <p className="lead">Vertrieb ist nicht gleich Vertrieb. Manche wollen jede Woche Geld sehen, andere lieber weniger Kunden und dafür richtig große Provisionen. Wir finden raus, was zu dir passt.</p>
           </div>
-          <div className="arten">
-            {ARTEN.map((a, k) => (
-              <div key={a.t} className="art" data-reveal style={{ ["--d" as string]: `${(k % 3) * 90}ms` }}>
-                <GoldIcon name={a.icon} size={72} />
-                <h3>{a.t}</h3>
-                <p>{a.p}</p>
-                <div className="art__geld"><IcWallet />{a.geld}</div>
-              </div>
-            ))}
-          </div>
+          <ArtenWahl />
           <div className="cta-zeile"><Link href="/bewerben" className="btn btn--brand">Finde raus, welcher Vertrieb zu dir passt <Pfeil /></Link></div>
         </div>
       </section>
@@ -201,17 +183,17 @@ export default function Home() {
             <h2 className="h2">Einmal bewerben. <span className="b">Vorbereitet starten.</span></h2>
             <p className="lead">Kein Bewerbungsmarathon, keine Vorstellungsgespräche, bei denen du dich verkaufen musst. Wir machen das mit dir zusammen.</p>
           </div>
-          <div className="wege">
+          <ol className="ab" data-progress>
             {WEGE.map((w, k) => (
-              <div key={w.t} className="weg" data-reveal style={{ ["--d" as string]: `${k * 90}ms` }}>
-                <span className="weg__nr">0{k + 1}</span>
-                <GoldIcon name={w.icon} size={72} />
-                <span className="weg__zeit">{w.z}</span>
+              <li key={w.t} className="ab__k" data-reveal style={{ ["--d" as string]: `${k * 120}ms` }}>
+                <w.S />
+                <span className="ab__nr">{k + 1}</span>
+                <span className="ab__zeit">{w.z}</span>
                 <h3>{w.t}</h3>
                 <p>{w.p}</p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
           <div className="cta-zeile"><Link href="/bewerben" className="btn btn--brand">Jetzt in 2 Minuten starten <Pfeil /></Link></div>
         </div>
       </section>
