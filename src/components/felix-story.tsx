@@ -81,7 +81,7 @@ export function VorherNachher() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className="vn__vorher" src="/img/laufbahn/passat.jpg" alt="Der alte Passat für 500 € in der Tiefgarage" loading="lazy" style={{ objectPosition: "50% 62%" }} />
       <span className="vn__l">Damals: Passat für 500 €</span>
-      <span className="vn__r">Heute: das Team</span>
+      <span className="vn__r">Heute: Sportwagen</span>
       <i className="vn__griff" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" /></svg></i>
       <input type="range" min={4} max={96} value={x} onChange={(e) => setX(Number(e.target.value))} aria-label="Damals und heute vergleichen" />
     </div>
