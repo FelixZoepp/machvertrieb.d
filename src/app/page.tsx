@@ -55,8 +55,7 @@ type Medium = { src: string; alt: string; pos?: string; video?: string; text?: s
 const STORY: { i: React.ReactNode; j: string; t: string; p: string; medien?: Medium[] }[] = [
   { i: <IcBolt />, j: "2018", t: "„Aus mir wird nichts.“", p: "Schlechte Noten, jeden Tag gezockt, kein Plan. Ich habe mir selbst gesagt, dass aus mir nichts wird.",
     medien: [{ src: "/img/laufbahn/2018.jpg", alt: "Felix als Jugendlicher", pos: "50% 12%" }] },
-  { i: <IcCap />, j: "2021", t: "Studium. Gezwungenermaßen.", p: "Nebenbei Social-Media-Beiträge, Videokurse für 50 €. Eineinhalb Jahre rumgedümpelt, ohne wirklich Geld zu verdienen.",
-    medien: [{ src: "/img/laufbahn/2021.jpg", alt: "Felix am Schreibtisch mit Headset und Laptop", pos: "50% 40%" }] },
+  { i: <IcCap />, j: "2021", t: "Studium. Gezwungenermaßen.", p: "Nebenbei Social-Media-Beiträge, Videokurse für 50 €. Eineinhalb Jahre rumgedümpelt, ohne wirklich Geld zu verdienen." },
   { i: <IcPhone />, j: "Der Wendepunkt", t: "Nur noch eins: verkaufen lernen.", p: "Im dritten Monat zum ersten Mal 10.000 € in einem Monat. Danach den ersten Vertrieb aus dem Kinderzimmer aufgebaut.",
     medien: [{ src: "/img/laufbahn/wendepunkt.jpg", alt: "Felix in seinem Zimmer", pos: "50% 30%" }, { src: "/img/laufbahn/anzug.jpg", alt: "Felix im weißen Hemd", pos: "50% 25%" }] },
   { i: <IcClock />, j: "2022 bis 2024", t: "14 Stunden am Tag. Fast pleite.", p: "Erstes Büro, ein kleiner Raum. Vom 500-€-Passat, der auseinandergefallen ist, zum ersten Arteon. Sechs Vollzeitkräfte und trotzdem fast pleite.",
