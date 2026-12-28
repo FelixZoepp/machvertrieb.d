@@ -4,9 +4,9 @@ import { usePathname } from "next/navigation";
 import { Pfeil } from "./icons";
 
 export function LogoMark({ className = "logo__mark" }: { className?: string }) {
-  // Zoepp-Bildmarke (goldenes Z), wie auf felixzoepp.de
+  // MV-Bildmarke (M mit V in der Mitte)
   // eslint-disable-next-line @next/next/no-img-element
-  return <img className={className} src="/img/zoepp-mark.png" alt="" width={32} height={32} />;
+  return <img className={className} src="/img/mv-mark.svg" alt="" width={32} height={32} />;
 }
 
 export function Logo() {

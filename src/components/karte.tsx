@@ -103,7 +103,7 @@ export function Karte() {
 
         <div className="karte__sitz" style={pct(berlin[0], berlin[1])} {...tip("__sitz")} tabIndex={0} aria-label={`Unser Sitz: ${SITZ.strasse}, ${SITZ.plzOrt}`}>
           <span className="karte__ring" /><span className="karte__ring karte__ring--2" />
-          <span className="karte__logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/img/zoepp-mark.png" alt="" width={22} height={22} /></span>
+          <span className="karte__logo">{/* eslint-disable-next-line @next/next/no-img-element */}<img src="/img/mv-mark.svg" alt="" width={22} height={22} /></span>
           <span className="karte__berlin">Berlin</span>
           {aktiv === "__sitz" && <div className="karte__tip karte__tip--sitz"><b>Unser Sitz</b><span>{SITZ.strasse}</span><small>{SITZ.plzOrt}</small></div>}
         </div>

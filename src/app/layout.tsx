@@ -30,7 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           data={{
             "@context": "https://schema.org",
             "@graph": [
-              { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, parentOrganization: { "@type": "Organization", name: SITE.firma, address: { "@type": "PostalAddress", streetAddress: SITE.adresse[0], postalCode: "10365", addressLocality: "Berlin", addressCountry: "DE" } } },
+              { "@type": "Organization", "@id": `${SITE.url}/#org`, name: SITE.name, url: SITE.url, logo: `${SITE.url}/img/logo-512.png`, parentOrganization: { "@type": "Organization", name: SITE.firma, address: { "@type": "PostalAddress", streetAddress: SITE.adresse[0], postalCode: "10365", addressLocality: "Berlin", addressCountry: "DE" } } },
               { "@type": "WebSite", "@id": `${SITE.url}/#web`, name: SITE.name, url: SITE.url, inLanguage: "de-DE", publisher: { "@id": `${SITE.url}/#org` } },
             ],
           }}
