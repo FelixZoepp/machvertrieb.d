@@ -133,7 +133,7 @@ Ablehnung. Vertrieb ist einfach zu verstehen, aber nicht immer leicht auszuhalte
 
 ![Szene aus dem Video: 100 Anrufe am Tag, nur wenige Zusagen](/img/wissen/100-anrufe.webp)
 
-Felix nennt ein Beispiel vom Telefon: 100 Anrufe am Tag, fünf Zusagen, rund 80 Mal kein Erfolg. Damit musst du umgehen können. Genau das verändert dich aber auch. Felix beschreibt sich selbst als früher extrem unsicher. Sein Auftreten und seine Ausdrucksweise hat er sich im Verkauf erarbeitet.
+Felix nennt ein Beispiel vom Telefon: 100 Anrufe am Tag, fünf Zusagen, 80 Ablehnungen, der Rest geht nicht ran. Damit musst du umgehen können. Genau das verändert dich aber auch. Felix beschreibt sich selbst als früher extrem unsicher. Sein Auftreten und seine Ausdrucksweise hat er sich im Verkauf erarbeitet.
 
 Diese Punkte solltest du ebenfalls vorher wissen:
 
