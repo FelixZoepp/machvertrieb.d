@@ -1,78 +1,89 @@
+import type { CSSProperties } from "react";
 import { Zaehler } from "@/components/zaehler";
-import { IcBell, IcCalendar, IcCheck, IcTrend, IcUsers, IcWallet } from "@/components/icons";
+import { IcBolt, IcCalendar, IcCheck, IcClock, IcHandshake, IcUsers } from "@/components/icons";
 
-// Bento "So fühlt sich Vertrieb an": animierte 3D-Kacheln (Abrechnung, Auszahlung, Kalender, Karriere, Team).
-// Alle Beträge sind als Beispiel gekennzeichnet, keine echten Abrechnungen.
+// Bento „So fühlt sich Vertrieb an“: helle Karten mit großer Grafik, goldene Hauptkarte in der Mitte
+// (Aufbau wie Vertriebskader/Litschi). Alle Beträge sind als Beispiel gekennzeichnet.
 const POSTEN = [
-  { t: "Glasfaser-Vertrag, Familie K.", b: 180 },
-  { t: "Glasfaser-Vertrag, Familie M.", b: 180 },
-  { t: "Stromvertrag, Herr S.", b: 95 },
-  { t: "PV-Anlage, Familie B.", b: 1450 },
-  { t: "Glasfaser-Vertrag, Frau D.", b: 180 },
+  { t: "Glasfaser", n: 24, je: 180 },
+  { t: "Strom & Gas", n: 18, je: 95 },
+  { t: "Photovoltaik", n: 4, je: 1450 },
 ];
-const SUMME = POSTEN.reduce((s, p) => s + p.b, 0);
+const SUMME = POSTEN.reduce((s, p) => s + p.n * p.je, 0);
+const eur = (n: number) => `${n.toLocaleString("de-DE")} €`;
+const v = (o: Record<string, string | number>) => o as CSSProperties;
 
 export function Bento() {
   return (
-    <div className="bento">
-      {/* Abrechnung */}
-      <div className="bento__k bento__k--abrechnung" data-reveal data-tilt>
-        <div className="bento__kopf"><span className="bento__icon"><IcWallet /></span><div><b>Deine Provisionsabrechnung</b><small>Jeder Abschluss steht schwarz auf weiß drauf</small></div></div>
-        <div className="blatt-stapel">
-          <div className="blatt blatt--hinten2" aria-hidden="true" />
-          <div className="blatt blatt--hinten" aria-hidden="true" />
-          <div className="blatt">
-            <div className="blatt__kopf"><span>Provisionsabrechnung</span><em>Beispiel</em></div>
+    <div className="bx">
+      <article className="bx__k bx__k--tacho" data-reveal>
+        <div className="bx__bild">
+          <svg className="tacho" viewBox="0 0 280 168" aria-hidden="true">
+            <defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stopColor="#f7e3ae" /><stop offset=".6" stopColor="#e2ab3d" /><stop offset="1" stopColor="#9a6c16" /></linearGradient></defs>
+            <path d="M30 144a110 110 0 0 1 220 0" className="tacho__spur" pathLength={100} />
+            <path d="M30 144a110 110 0 0 1 220 0" className="tacho__wert" pathLength={100} stroke="url(#tg)" />
+            {Array.from({ length: 11 }).map((_, i) => <line key={i} x1="58" x2={i % 5 ? 64 : 70} y1="144" y2="144" transform={`rotate(${i * 18} 140 144)`} />)}
+            <g className="tacho__nadel"><path d="M140 138 50 144l90 6z" /></g>
+            <circle cx="140" cy="144" r="11" />
+          </svg>
+          <span className="bx__chip bx__chip--1"><IcBolt />Kein Deckel</span>
+        </div>
+        <h3>Nach oben offen</h3>
+        <p>Kein Chef, der dein Gehalt festlegt. Wer mehr abschließt, verdient mehr. Auch über 10.000 € hinaus.</p>
+      </article>
+
+      <article className="bx__k bx__k--gold" data-reveal style={v({ "--d": "90ms" })}>
+        <h3>Jeder Abschluss steht drauf.</h3>
+        <p>Deine Abrechnung, Vertrag für Vertrag.</p>
+        <div className="bx__buehne">
+          <div className="bx__stapel">
+          <div className="bx__blatt bx__blatt--h2" aria-hidden="true" />
+          <div className="bx__blatt bx__blatt--h1" aria-hidden="true" />
+          <div className="bx__blatt">
+            <div className="bx__blattkopf"><b>Provisionsabrechnung</b><em>Beispiel</em></div>
             <ul>
               {POSTEN.map((p, i) => (
-                <li key={i} style={{ ["--i" as string]: i }}><span><IcCheck />{p.t}</span><b>+{p.b.toLocaleString("de-DE")} €</b></li>
+                <li key={p.t} style={v({ "--i": i })}><i><IcCheck /></i><span><b>{p.t}</b><small>{p.n} × {eur(p.je)}</small></span><strong>{eur(p.n * p.je)}</strong></li>
               ))}
             </ul>
-            <div className="blatt__summe"><span>Diese Woche</span><b><Zaehler wert={SUMME} nach=" €" /></b></div>
+            <div className="bx__summe"><small>Dein Monat</small><b><Zaehler wert={SUMME} nach=" €" /></b></div>
           </div>
+          </div>
+          <div className="bx__push"><i><IcCheck /></i><span><b>Abschluss bestätigt</b><small>PV-Anlage · Beispiel</small></span><strong>+{eur(1450)}</strong></div>
         </div>
-      </div>
+      </article>
 
-      {/* Auszahlung */}
-      <div className="bento__k bento__k--push" data-reveal data-tilt style={{ ["--d" as string]: "120ms" }}>
-        <div className="handy" aria-hidden="true">
-          <div className="handy__notch" />
-          <div className="push"><span className="push__icon"><IcBell /></span><div><b>Gutschrift eingegangen</b><small>Provision KW 47 · Beispiel</small></div><em>+<Zaehler wert={2085} nach=" €" /></em></div>
-          <div className="push push--2"><span className="push__icon"><IcCheck /></span><div><b>Abschluss bestätigt</b><small>PV-Anlage · Beispiel</small></div></div>
-        </div>
-        <h3>Provisionen, die wirklich kommen</h3>
-        <p>Unsere Partner zahlen pünktlich und nachvollziehbar. Das prüfen wir, bevor wir dich vermitteln.</p>
-      </div>
-
-      {/* Kalender */}
-      <div className="bento__k bento__k--kalender" data-reveal data-tilt style={{ ["--d" as string]: "60ms" }}>
-        <div className="bento__kopf"><span className="bento__icon"><IcCalendar /></span><div><b>Deine Woche</b><small>Du planst selbst</small></div></div>
-        <div className="kal" aria-hidden="true">
-          {["Mo", "Di", "Mi", "Do", "Fr"].map((t, i) => (
-            <div key={t} className="kal__tag"><span>{t}</span>
-              {Array.from({ length: [3, 2, 4, 3, 1][i] }).map((_, j) => <i key={j} style={{ ["--i" as string]: i * 3 + j }} className={(i + j) % 3 === 0 ? "ist-gold" : undefined} />)}
-            </div>
+      <article className="bx__k" data-reveal style={v({ "--d": "180ms" })}>
+        <div className="bx__bild bx__bild--stufen" aria-hidden="true">
+          {["Start", "Profi", "Teamleiter", "Eigenes Team"].map((t, i) => (
+            <div key={t} className="bx__stufe" style={v({ "--i": i })}><span>{t}</span><i /></div>
           ))}
         </div>
-      </div>
+        <h3>Aufstieg nach Leistung</h3>
+        <p>Nicht nach Jahren im Betrieb. Wer liefert und andere mitzieht, baut sein eigenes Team auf.</p>
+      </article>
 
-      {/* Karriere */}
-      <div className="bento__k bento__k--karriere" data-reveal data-tilt style={{ ["--d" as string]: "120ms" }}>
-        <div className="bento__kopf"><span className="bento__icon"><IcTrend /></span><div><b>Dein Aufstieg</b><small>Ohne Gehaltsdeckel</small></div></div>
-        <div className="stufen" aria-hidden="true">
-          {[["Start", 28], ["Profi", 52], ["Teamleiter", 76], ["Eigenes Team", 100]].map(([t, h], i) => (
-            <div key={t} className="stufe" style={{ ["--h" as string]: `${h}%`, ["--i" as string]: i }}><i /><span>{t}</span></div>
-          ))}
+      <article className="bx__k" data-reveal style={v({ "--d": "60ms" })}>
+        <div className="bx__bild">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bx__objekt" src="/premium/kalender.webp" alt="" width={384} height={384} loading="lazy" />
+          <span className="bx__chip bx__chip--1"><IcClock />Dein Gebiet, deine Route</span>
+          <span className="bx__chip bx__chip--2"><IcCalendar />Do, 17:30 · Termin</span>
         </div>
-      </div>
+        <h3>Du planst deine Woche</h3>
+        <p>Kein starrer Schichtplan. Du legst deine Termine so, dass sie zu deinen Kunden und zu dir passen.</p>
+      </article>
 
-      {/* Team */}
-      <div className="bento__k bento__k--team" data-reveal data-tilt style={{ ["--d" as string]: "180ms" }}>
-        <div className="bento__kopf"><span className="bento__icon"><IcUsers /></span><div><b>Ein Team, das dich mitzieht</b><small>Einarbeitung vom ersten Tag</small></div></div>
-        <div className="avatare" aria-hidden="true">
-          {["MK", "JS", "AL", "TB", "+"].map((a, i) => <span key={a} style={{ ["--i" as string]: i }}>{a}</span>)}
+      <article className="bx__k" data-reveal style={v({ "--d": "240ms" })}>
+        <div className="bx__bild">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="bx__objekt" src="/premium/handschlag.webp" alt="" width={384} height={384} loading="lazy" />
+          <span className="bx__chip bx__chip--1"><IcUsers />Tag 1: Mitlaufen</span>
+          <span className="bx__chip bx__chip--2"><IcHandshake />Dann: erster Abschluss</span>
         </div>
-      </div>
+        <h3>Ein Team, das dich mitzieht</h3>
+        <p>Du stehst nicht allein vor der Tür. Erfahrene Leute nehmen dich mit und zeigen dir, wie es geht.</p>
+      </article>
     </div>
   );
 }

@@ -10,13 +10,14 @@ export function Effekte() {
     const reveal = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (ruhig) { reveal.forEach((el) => el.classList.add("sichtbar")); return; }
     document.documentElement.classList.add("fx");
+    let aktiv = false;
     const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("sichtbar"); io.unobserve(e.target); } }),
+      (entries) => { aktiv = true; entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("sichtbar"); io.unobserve(e.target); } }); },
       { rootMargin: "0px 0px -8% 0px", threshold: 0.12 }
     );
     reveal.forEach((el) => io.observe(el));
-    // Sicherheitsnetz: nach 2,5 s alles sichtbar, falls der Observer nicht feuert (Crawler, Headless)
-    const netz = window.setTimeout(() => reveal.forEach((el) => el.classList.add("sichtbar")), 2500);
+    // Sicherheitsnetz: nach 2,5 s alles sichtbar, aber nur wenn der Observer nie gefeuert hat
+    const netz = window.setTimeout(() => { if (!aktiv) reveal.forEach((el) => el.classList.add("sichtbar")); }, 2500);
 
     const para = Array.from(document.querySelectorAll<HTMLElement>("[data-parallax]"));
     let raf = 0;

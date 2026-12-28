@@ -1,0 +1,22 @@
+// Kundenlogos (weiß, auf Inhalt zugeschnitten, aus felix-zoepp-website). b/h = optisch angeglichene Anzeigegröße.
+export const LOGOS = [
+  { k: "orkanor", name: "Orkanor", b: 184, h: 35 },
+  { k: "bc", name: "B&C Directsales", b: 47, h: 62 },
+  { k: "salesfocus", name: "Sales Focus", b: 217, h: 30 },
+  { k: "major", name: "Major Vertrieb", b: 77, h: 62 },
+  { k: "sep", name: "SEP Vertrieb", b: 149, h: 43 },
+  { k: "dds", name: "Dynamic Directsales", b: 88, h: 62 },
+  { k: "maxprom", name: "MAXprom", b: 153, h: 41 },
+  { k: "schweikert", name: "Schweikert", b: 116, h: 54 },
+  { k: "seifert", name: "Seifert Solutions", b: 141, h: 46 },
+  { k: "cgms", name: "CGMS", b: 74, h: 62 },
+  { k: "mr", name: "Many Reasons", b: 150, h: 43 },
+  { k: "saleswinner", name: "SalesWinner Direktvertrieb", b: 81, h: 62 },
+  { k: "despos", name: "Despos", b: 158, h: 41 },
+  { k: "sp", name: "Sales Promotion", b: 96, h: 62 },
+  { k: "ct", name: "CT", b: 128, h: 51 },
+  { k: "solvon", name: "Solvon", b: 155, h: 42 },
+  { k: "livara", name: "Livara Service", b: 104, h: 61 },
+  { k: "da", name: "D.A. Direktvertrieb", b: 116, h: 56 },
+  { k: "sellwell", name: "Sellwell Consulting", b: 123, h: 52 },
+];

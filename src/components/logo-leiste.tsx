@@ -1,19 +1,28 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
+import { LOGOS } from "@/lib/logos";
 
-// Logo-Leiste im Hero: jedes Logo genau einmal, erscheint gestaffelt. Was nicht in die Zeile passt, wird ausgeblendet.
-export function LogoLeiste({ logos }: { logos: string[] }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [an, setAn] = useState(false);
-  useEffect(() => { const t = setTimeout(() => setAn(true), 200); return () => clearTimeout(t); }, []);
+// Kundenlogos im weißen Bereich unter dem Hero: zwei gegenläufige Reihen, alle Logos laufen durch und sind immer voll sichtbar.
+function Reihe({ logos, zurueck }: { logos: typeof LOGOS; zurueck?: boolean }) {
   return (
-    <div className="hero2__lauf">
-      <div ref={ref} className={`hero2__spur${an ? " an" : ""}`}>
-        {logos.map((l, i) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img key={l} src={`/logos/${l}-weiss.png`} alt={l} style={{ ["--i" as string]: i }} />
-        ))}
-      </div>
+    <div className={`lb__reihe${zurueck ? " lb__reihe--zurueck" : ""}`}>
+      {[0, 1].map((kopie) => (
+        <ul key={kopie} className="lb__satz" aria-hidden={kopie === 1}>
+          {logos.map((l) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <li key={l.k}><img src={`/logos/${l.k}.png`} alt={kopie ? "" : l.name} width={l.b} height={l.h} /></li>
+          ))}
+        </ul>
+      ))}
     </div>
+  );
+}
+
+export function LogoLeiste() {
+  const mitte = Math.ceil(LOGOS.length / 2);
+  return (
+    <section className="lb" aria-label="Vertriebe, die mit Felix' System arbeiten">
+      <p className="lb__titel">Über <b>100 Vertriebe</b> arbeiten mit Felix&apos; System</p>
+      <Reihe logos={LOGOS.slice(0, mitte)} />
+      <Reihe logos={LOGOS.slice(mitte)} zurueck />
+    </section>
   );
 }

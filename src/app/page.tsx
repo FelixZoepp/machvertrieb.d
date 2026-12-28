@@ -12,8 +12,6 @@ import { GoldIcon, type GoldIconName } from "@/components/gold-icon";
 import { IcArrow, IcBolt, IcBuilding, IcCap, IcCar, IcCheck, IcClock, IcPhone, IcPlay, IcWallet, IcX, Pfeil } from "@/components/icons";
 import felix from "../../public/img/felix.jpg";
 
-const LOGOS = ["bc", "ct", "da", "dds", "despos", "livara", "major", "maxprom", "mr", "orkanor", "salesfocus", "saleswinner", "schweikert", "seifert", "sellwell", "solvon", "sp"];
-
 const PROBLEME: { icon: GoldIconName; t: string; p: string }[] = [
   { icon: "wachstum", t: "Dein Gehalt hat einen Deckel", p: "Egal, wie viel du gibst: Am Monatsende steht immer dieselbe Zahl auf dem Konto." },
   { icon: "kalender", t: "Der Schichtplan bestimmt dein Leben", p: "Wochenenden, Spätdienst, Feiertage. Freizeit gibt es, wenn der Plan es erlaubt." },
@@ -55,8 +53,7 @@ type Medium = { src: string; alt: string; pos?: string; video?: string; text?: s
 const STORY: { i: React.ReactNode; j: string; t: string; p: string; medien?: Medium[] }[] = [
   { i: <IcBolt />, j: "2018", t: "„Aus mir wird nichts.“", p: "Schlechte Noten, jeden Tag gezockt, kein Plan. Ich habe mir selbst gesagt, dass aus mir nichts wird.",
     medien: [{ src: "/img/laufbahn/2018.jpg", alt: "Felix als Jugendlicher", pos: "50% 12%" }] },
-  { i: <IcCap />, j: "2021", t: "Studium. Gezwungenermaßen.", p: "Nebenbei Social-Media-Beiträge, Videokurse für 50 €. Eineinhalb Jahre rumgedümpelt, ohne wirklich Geld zu verdienen.",
-    medien: [{ src: "/img/laufbahn/2021.jpg", alt: "Felix am Schreibtisch mit Headset und Laptop", pos: "50% 40%" }] },
+  { i: <IcCap />, j: "2021", t: "Studium. Gezwungenermaßen.", p: "Nebenbei Social-Media-Beiträge, Videokurse für 50 €. Eineinhalb Jahre rumgedümpelt, ohne wirklich Geld zu verdienen." },
   { i: <IcPhone />, j: "Der Wendepunkt", t: "Nur noch eins: verkaufen lernen.", p: "Im dritten Monat zum ersten Mal 10.000 € in einem Monat. Danach den ersten Vertrieb aus dem Kinderzimmer aufgebaut.",
     medien: [{ src: "/img/laufbahn/wendepunkt.jpg", alt: "Felix in seinem Zimmer", pos: "50% 30%" }, { src: "/img/laufbahn/anzug.jpg", alt: "Felix im weißen Hemd", pos: "50% 25%" }] },
   { i: <IcClock />, j: "2022 bis 2024", t: "14 Stunden am Tag. Fast pleite.", p: "Erstes Büro, ein kleiner Raum. Vom 500-€-Passat, der auseinandergefallen ist, zum ersten Arteon. Sechs Vollzeitkräfte und trotzdem fast pleite.",
@@ -98,7 +95,7 @@ export default function Home() {
           <div className="hero2__bild"><Image src={felix} alt="Felix Zoepp, Gründer von machvertrieb.de" priority placeholder="blur" sizes="60vw" /></div>
           <div className="hero2__inhalt">
             <span className="hero2__pille">Für Quereinsteiger &amp; Vertriebler in ganz Deutschland</span>
-            <h1>Starte im Vertrieb und verdiene <span className="serif">bis zu 10.000 € im Monat.</span></h1>
+            <h1>Starte im Vertrieb und verdiene <span className="serif">10.000 € im Monat und mehr.</span></h1>
             <p className="hero2__text">Wir haben die Partner und das Netzwerk: über 100 Vertriebe arbeiten mit Felix&apos; System. Wir suchen den passenden für dich raus und bringen dich vorbereitet zum Probetag.</p>
             <ul className="hero2__checks">
               <li><IcCheck />Geprüfte Partner aus unserem Netzwerk, kein Scam</li>
@@ -110,12 +107,11 @@ export default function Home() {
             <small className="hero2__hinweis">Möglich, nicht garantiert: Was du verdienst, hängt von dir und deinem Einsatz ab.</small>
           </div>
           <Link href="#felix" className="hero2__felix"><i><IcPlay /></i><div><b>Felix Zoepp</b><span>Vom Zocker zum Porsche mit 23</span></div></Link>
-          <div className="hero2__logos">
-            <span>Vertriebe, die mit Felix&apos; System arbeiten:</span>
-            <LogoLeiste logos={LOGOS} />
-          </div>
         </div>
       </section>
+
+      {/* ================= KUNDENLOGOS ================= */}
+      <LogoLeiste />
 
       {/* ================= PROBLEM ================= */}
       <section className="section">
@@ -166,7 +162,7 @@ export default function Home() {
           <div className="head center" data-reveal>
             <span className="tag">So fühlt sich Vertrieb an</span>
             <h2 className="h2">Jeder Abschluss. <span className="b">Schwarz auf weiß.</span></h2>
-            <p className="lead">Keine Fantasiezahlen, sondern eine Abrechnung, auf der jeder Vertrag steht. Woche für Woche.</p>
+            <p className="lead">Du siehst genau, wofür du dein Geld bekommst. Und wie viel, entscheidest du.</p>
           </div>
           <Bento />
           <p className="hinweis-klein" style={{ textAlign: "center" }}>Beispielhafte Darstellung. Höhe und Takt der Provisionen hängen vom Vertrieb, der Branche und deinem Einsatz ab.</p>
@@ -304,7 +300,7 @@ export default function Home() {
 
           <ol className="reise" data-progress>
             {STORY.map((s, k) => (
-              <li key={s.j} className={`reise__station${k % 2 ? " reise__station--rechts" : ""}`}>
+              <li key={s.j} className={`reise__station${k % 2 ? " reise__station--rechts" : ""}${s.medien ? "" : " reise__station--ohne"}`}>
                 <span className="reise__punkt">{s.i}</span>
                 {s.medien && (
                   <div className="reise__medien" data-reveal="zoom" data-tilt>
