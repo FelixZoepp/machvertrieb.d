@@ -25,6 +25,13 @@ export async function POST(req: NextRequest) {
   const { quelle, detail } = quelleAus(tracking);
   const job = typeof b.stelle === "string" ? JOBS.find((j) => j.slug === b.stelle) : undefined;
 
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_ANON_KEY;
+  if (!url || !key) {
+    console.error("SUPABASE_URL / SUPABASE_ANON_KEY fehlen");
+    return NextResponse.json({ error: "Nicht konfiguriert." }, { status: 500 });
+  }
+
   const p = {
     vorname: b.vorname,
     nachname: b.nachname,
@@ -39,6 +46,7 @@ export async function POST(req: NextRequest) {
     fuehrerschein: !!b.fuehrerschein,
     verfuegbar_ab: b.verfuegbar_ab || null,
     einwilligung: b.einwilligung === true,
+    foto_pfad: b.einwilligung === true ? await fotoSpeichern(b.foto, url, key) : null,
     quelle,
     quelle_detail: b.webinar === true ? `${detail} · Karriere-Webinar` : job ? `${detail} · Stelle: ${job.title} (${job.ort})` : detail,
     quiz: { ...(b.quiz as object), stelle_firma: job?.company ?? null },
@@ -50,12 +58,6 @@ export async function POST(req: NextRequest) {
     herkunft_seite: `machvertrieb.de${typeof b.seite === "string" ? b.seite.slice(0, 150) : ""}`,
   };
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
-  if (!url || !key) {
-    console.error("SUPABASE_URL / SUPABASE_ANON_KEY fehlen");
-    return NextResponse.json({ error: "Nicht konfiguriert." }, { status: 500 });
-  }
   const r = await fetch(`${url}/rest/v1/rpc/bewerbung_einreichen`, {
     method: "POST",
     headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
@@ -69,4 +71,27 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: ungueltig ? "Angaben unvollständig." : "Speichern fehlgeschlagen." }, { status: ungueltig ? 400 : 502 });
   }
   return NextResponse.json({ ok: true });
+}
+
+// Freiwilliges Foto → privater Speicher „bewerberfotos“ (nur das Team kann es ansehen).
+// Klappt der Upload nicht, geht die Bewerbung trotzdem ohne Foto durch.
+async function fotoSpeichern(foto: unknown, url: string, key: string): Promise<string | null> {
+  const vorn = "data:image/jpeg;base64,";
+  if (typeof foto !== "string" || !foto.startsWith(vorn) || foto.length > 1_390_000) return null;
+  const daten = Buffer.from(foto.slice(vorn.length), "base64");
+  if (daten.length < 1000 || daten.length > 1_048_576 || daten[0] !== 0xff || daten[1] !== 0xd8 || daten[2] !== 0xff) return null;
+  const pfad = `${crypto.randomUUID()}.jpg`;
+  try {
+    const r = await fetch(`${url}/storage/v1/object/bewerberfotos/${pfad}`, {
+      method: "POST",
+      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "image/jpeg" },
+      body: new Uint8Array(daten),
+      cache: "no-store",
+    });
+    if (r.ok) return pfad;
+    console.error("Foto-Upload fehlgeschlagen", r.status, (await r.text()).slice(0, 200));
+  } catch (e) {
+    console.error("Foto-Upload fehlgeschlagen", e);
+  }
+  return null;
 }

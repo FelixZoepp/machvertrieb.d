@@ -1,7 +1,7 @@
 import type React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { STIMMEN } from "@/lib/stimmen";
+import { Stimmen } from "@/components/stimmen";
 import { Faq, JsonLd, faqSchema } from "@/components/faq";
 import { ArtenWahl } from "@/components/arten-wahl";
 import { SzAnruf, SzAnzeigen, SzAngebote, SzFrage, SzGehalt, SzKurve, SzSchicht, SzTeam, SzVertroestet, SzVideo, SzZiele } from "@/components/szenen";
@@ -135,6 +135,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ================= ERFAHRUNGEN ================= */}
+      <section id="erfahrungen" className="section section--soft">
+        <div className="wrap">
+          <div className="head center" data-reveal>
+            <span className="tag">Erfahrungen</span>
+            <h2 className="h2">Vorher im alten Job. <span className="b">Heute im Vertrieb.</span></h2>
+            <p className="lead">Neun Berater aus den Teams unserer Partner erzählen, was sie vorher gemacht haben und wie es heute läuft.</p>
+          </div>
+          <Stimmen />
+          <div className="cta-zeile"><Link href="/bewerben" className="btn btn--brand">Jetzt Vertrieb finden, der zu mir passt <Pfeil /></Link></div>
+        </div>
+      </section>
+
       {/* ================= VERTRIEBSARTEN ================= */}
       <section id="arten" className="section">
         <div className="wrap">
@@ -260,23 +273,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* ================= ERFAHRUNGEN (erst mit echten Videos sichtbar) ================= */}
-      {STIMMEN.length > 0 && (
-        <section id="erfahrungen" className="section section--soft">
-          <div className="wrap">
-            <div className="head center"><span className="tag">Erfahrungen</span><h2 className="h2">Über uns gestartet. <span className="b">Heute erfolgreich.</span></h2></div>
-            <div className="grid grid--3">
-              {STIMMEN.map((s) => (
-                <figure key={s.name} className="card" style={{ margin: 0 }}>
-                  <video src={s.video} poster={s.poster} controls preload="none" playsInline style={{ borderRadius: 16, aspectRatio: "9 / 16", objectFit: "cover", background: "#000" }} />
-                  <figcaption><h3>{s.name}</h3><p>Vorher: {s.vorher} · Heute: {s.heute}</p></figcaption>
-                </figure>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
 
       {/* ================= FAQ ================= */}
       <section id="faq" className="section section--soft">

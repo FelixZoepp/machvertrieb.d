@@ -3,11 +3,13 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BETRAEGE, BRANCHEN, DETAILS, MOTIVE, eur, rechne, type BrancheId, type Motiv } from "@/lib/funnel";
 import { LogoLeiste } from "./logo-leiste";
+import { fotoVerkleinern } from "@/lib/foto";
 import { leseTracking } from "./tracking";
+import { Stimmen, StimmeKlein } from "./stimmen";
 import { Zaehler } from "./zaehler";
-import { Pfeil, IcBolt, IcBriefcase, IcCalendar, IcCar, IcCheck, IcClock, IcFile, IcLayers, IcLock, IcPhone, IcPin, IcShield, IcSignal, IcSpark, IcTarget, IcTrophy, IcWallet } from "./icons";
+import { Pfeil, IcBolt, IcBriefcase, IcCalendar, IcCar, IcCheck, IcClock, IcFile, IcLayers, IcLock, IcPhone, IcPin, IcShield, IcSignal, IcSpark, IcTarget, IcTrophy, IcUser, IcWallet } from "./icons";
 
-const SCHRITTE = ["motiv", "detail", "antwort", "rolle", "erfahrung", "stunden", "selbststaendig", "mobilitaet", "start", "alter", "ort", "kontakt"] as const;
+const SCHRITTE = ["motiv", "detail", "antwort", "rolle", "erfahrung", "stunden", "selbststaendig", "mobilitaet", "start", "alter", "ort", "foto", "kontakt"] as const;
 type Schritt = (typeof SCHRITTE)[number];
 type Wahl = { v: string; label: string; ic: React.ReactNode; hint?: string };
 
@@ -72,6 +74,8 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
   const [umkreis, setUmkreis] = useState("30");
   const [zeit, setZeit] = useState("Jederzeit");
   const [k, setK] = useState<Kontakt>({ vorname: "", nachname: "", telefon: "", email: "", website: "" });
+  const [foto, setFoto] = useState<string | null>(null);
+  const [fotoFehler, setFotoFehler] = useState(false);
   const [ok, setOk] = useState(false);
   const [versucht, setVersucht] = useState(false);
   const [status, setStatus] = useState<"offen" | "sendet" | "fertig" | "fehler">("offen");
@@ -162,7 +166,7 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
           arbeitsmodell: SELBST.find((x) => x.v === a.selbststaendig)?.modell ?? null,
           fuehrerschein: (a.mobilitaet ?? "").startsWith("Führerschein"),
           verfuegbar_ab: d.toISOString().slice(0, 10),
-          einwilligung: ok, stelle: stelle ?? null, quiz, tracking: leseTracking(),
+          einwilligung: ok, foto, stelle: stelle ?? null, quiz, tracking: leseTracking(),
           seite: window.location.pathname + window.location.search,
         }),
       });
@@ -222,6 +226,8 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
             <article><i><IcSpark /></i><h3>Du wirst vorbereitet</h3><p>Mit unserer kostenlosen Masterclass lernst du das richtige Mindset und wie du im Gespräch überzeugst, bevor es losgeht.</p></article>
             <article><i><IcTarget /></i><h3>Du testest erst</h3><p>Beim Probetag schaust du dir Team und Arbeit an. Danach entscheidest du, nicht andersrum.</p></article>
           </div>
+          <h2 id="erfahrungen">Vorher im alten Job. <span className="b">Heute im Vertrieb.</span></h2>
+          <Stimmen />
           <div className="fu__felix">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/img/laufbahn/heute.jpg" alt="Felix Zoepp" loading="lazy" />
@@ -305,11 +311,13 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
           {H("Wie willst du am liebsten arbeiten?")}
           {wahl("rolle", ROLLEN)}
           <Info t="Vertrieb passt zu dir, wenn …"><ul><li>du dich selbst antreibst, ohne dass jemand hinter dir steht</li><li>du nach einem „Nein“ einfach weitermachst</li><li>du gern mit Menschen sprichst</li></ul></Info>
+          <StimmeKlein id="marvin" />
         </>}
         {s === "erfahrung" && <>
           {H("Hast du schon Erfahrung im Vertrieb?")}
           {wahl("erfahrung", ERFAHRUNG)}
           <Info t="Klappt das auch ohne Erfahrung?"><b>Ja.</b> Viele unserer Partner suchen ausdrücklich Quereinsteiger. Mit Ehrgeiz und Zuverlässigkeit kommst du weiter als mit einem perfekten Lebenslauf.</Info>
+          <StimmeKlein id="gueney" />
         </>}
         {s === "stunden" && zuWenig && <>
           {H("Das passt leider nicht zusammen.", `Unsere Partner suchen Leute, die mindestens ${MINDEST_STUNDEN} Stunden pro Woche arbeiten können. Mit ${a.stunden} Stunden können wir dich gerade nicht vermitteln.`)}
@@ -331,21 +339,25 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
             ))}
           </div>
           <Info t={neu ? "Quereinsteiger? Genau dafür gibt es uns." : "Du bringst schon Erfahrung mit. Stark."}>{neu ? "Vor deinem ersten Tag bekommst du kostenlos unsere Masterclass. Danach läufst du mit erfahrenen Leuten mit, bis du sicher bist." : "Dann achten wir besonders auf Provisionsmodell, Aufstieg und Produkt, damit sich der Wechsel für dich wirklich lohnt."} Nebenbei am Feierabend vermitteln wir nicht.</Info>
+          <StimmeKlein id="ivan" />
         </>}
         {s === "selbststaendig" && <>
           {H("Im Vertrieb startest du meist selbstständig auf Provision. Passt das für dich?")}
           {wahl("selbststaendig", SELBST)}
           <Info t="Was heißt das genau?">Du arbeitest als Handelsvertreter auf eigene Rechnung. Du bekommst Provision statt eines festen Gehalts und kümmerst dich selbst um Gewerbe, Steuern und Krankenversicherung. Eine kleine Rücklage für die ersten Wochen hilft. Wir gehen das am Telefon in Ruhe mit dir durch.</Info>
+          <StimmeKlein id="juergen" />
         </>}
         {s === "mobilitaet" && <>
           {H("Hast du einen Führerschein?")}
           {wahl("mobilitaet", MOBIL)}
           <Info t="Warum fragen wir das?">{!offen && ["pv", "versicherung", "immobilien"].includes(branche) ? `Bei ${b.label} fährst du oft direkt zu deinen Kunden.` : "Im Außendienst musst du flexibel in dein Gebiet kommen."} Ohne Führerschein ist es nicht vorbei: Am Telefon oder in manchen Teams geht es auch so.</Info>
+          <StimmeKlein id="malte" />
         </>}
         {s === "start" && <>
           {H("Wann kannst du loslegen?")}
           {wahl("start", START)}
           <Info t="So geht es nach dem Fragebogen weiter"><Ablauf /></Info>
+          <StimmeKlein id="noah" />
         </>}
         {s === "alter" && <>
           {H("Wie alt bist du?")}
@@ -358,6 +370,7 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
             <button type="submit" className="btn btn--gold quiz__weiter">Weiter <Pfeil /></button>
           </form>
           <Info t="Bin ich zu jung oder zu alt?">Nein. Ab 18 ist alles dabei. Im Vertrieb zählt, was du kannst und willst.</Info>
+          <StimmeKlein id="tim" />
         </>}
         {s === "ort" && <>
           {H("Wo wohnst du?", "Damit du nicht quer durchs Land fahren musst.")}
@@ -365,8 +378,26 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
             <div className="feld"><label htmlFor="plz">Deine Postleitzahl</label><input id="plz" inputMode="numeric" autoComplete="postal-code" maxLength={5} placeholder="z. B. 10365" value={plz} onChange={(e) => setPlz(e.target.value.replace(/\D/g, "").slice(0, 5))} /></div>
             <div className="feld"><label id="um">Wie weit würdest du fahren?</label></div>
             <div className="fu__tabs" role="group" aria-labelledby="um">{UMKREIS.map(([v, l]) => <button key={v} type="button" aria-pressed={umkreis === v} onClick={() => setUmkreis(v)}>{l}</button>)}</div>
-            <button type="submit" className="btn btn--gold quiz__weiter" disabled={!/^\d{5}$/.test(plz)}>Weiter zum letzten Schritt <Pfeil /></button>
+            <button type="submit" className="btn btn--gold quiz__weiter" disabled={!/^\d{5}$/.test(plz)}>Weiter <Pfeil /></button>
           </form>
+        </>}
+        {s === "foto" && <>
+          {H("Zeig uns kurz, wer du bist.", "Ein normales Handyfoto reicht. So haben wir beim Telefonat ein Gesicht zu deinem Namen. Freiwillig.")}
+          <label className="fu__foto">
+            <input type="file" accept="image/*" onChange={async (e) => {
+              const datei = e.target.files?.[0];
+              e.target.value = "";
+              if (!datei) return;
+              try { setFoto(await fotoVerkleinern(datei)); setFotoFehler(false); } catch { setFotoFehler(true); }
+            }} />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {foto ? <img src={foto} alt="Dein ausgewähltes Foto" /> : <i aria-hidden="true"><IcUser /></i>}
+            <span>{foto ? "Anderes Foto wählen" : "Foto aufnehmen oder auswählen"}</span>
+          </label>
+          {fotoFehler && <div className="feld__fehler" role="alert">Dieses Bild konnten wir nicht öffnen. Bitte nimm ein anderes.</div>}
+          {foto && <button type="button" className="btn btn--gold quiz__weiter" onClick={() => danach(() => {})}>Weiter zum letzten Schritt <Pfeil /></button>}
+          <button type="button" className="fu__neben" onClick={() => danach(() => { setFoto(null); setFotoFehler(false); })}>Ohne Foto weiter</button>
+          <Info t="Wer sieht mein Foto?">Nur unser Team. Vertriebsunternehmen bekommen es nicht, dort stellen wir dich zuerst anonym vor. Ob du ein Foto schickst, hat keinen Einfluss auf deine Bewerbung.</Info>
         </>}
         {s === "kontakt" && <>
           {H("Letzter Schritt: Wie erreichen wir dich?", "Wir rufen dich kurz an und sprechen über dein Ziel.")}

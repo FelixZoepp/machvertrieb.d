@@ -73,10 +73,10 @@ export function SzZiele() {
 export function SzTeam() {
   return (
     <div className="sz sz-team" aria-hidden="true">
-      {[[1, 6, 4], [2, 5, 7, 8]].map((g, r) => (
+      {[["ivan", "gueney", "noah"], ["juergen", "tim", "marvin", "malte"]].map((g, r) => (
         <div key={r} className={`ring ring--${r + 1}`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {g.map((n, k) => <i key={n}><b><img src={`/img/gesichter/g${n}.webp`} alt="" width={96} height={96} loading="lazy" style={v({ "--i": k + r * 3 })} /></b></i>)}
+          {g.map((n, k) => <i key={n}><b><img src={`/img/stimmen/${n}-kopf.webp`} alt="" width={96} height={96} loading="lazy" style={v({ "--i": k + r * 3 })} /></b></i>)}
         </div>
       ))}
       <strong>Du</strong>
