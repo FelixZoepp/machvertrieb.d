@@ -7,7 +7,7 @@ import { leseTracking } from "./tracking";
 import { Zaehler } from "./zaehler";
 import { Pfeil, IcBolt, IcBriefcase, IcCalendar, IcCar, IcCheck, IcClock, IcFile, IcLayers, IcLock, IcPhone, IcPin, IcShield, IcSignal, IcSpark, IcTarget, IcTrophy, IcWallet } from "./icons";
 
-const SCHRITTE = ["motiv", "detail", "antwort", "rolle", "erfahrung", "umfang", "mobilitaet", "start", "ort", "kontakt"] as const;
+const SCHRITTE = ["motiv", "detail", "antwort", "rolle", "erfahrung", "stunden", "selbststaendig", "mobilitaet", "start", "alter", "ort", "kontakt"] as const;
 type Schritt = (typeof SCHRITTE)[number];
 type Wahl = { v: string; label: string; ic: React.ReactNode; hint?: string };
 
@@ -24,9 +24,20 @@ const ERFAHRUNG: (Wahl & { jahre: number })[] = [
   { v: "1 bis 3 Jahre", label: "1 bis 3 Jahre", ic: <IcBriefcase />, jahre: 2 },
   { v: "Mehr als 3 Jahre", label: "Mehr als 3 Jahre", ic: <IcTrophy />, jahre: 4 },
 ];
-const UMFANG: Wahl[] = [
-  { v: "Vollzeit", label: "Vollzeit", ic: <IcBolt />, hint: "Volle Energie, schnellster Weg zu deinem Ziel" },
-  { v: "Teilzeit", label: "Teilzeit", ic: <IcClock />, hint: "Feste Tage oder Stunden pro Woche" },
+// Unter 40 Stunden vermitteln wir nicht: Der Funnel endet dort, es werden keine Daten gespeichert.
+const MINDEST_STUNDEN = 40;
+const STUNDEN: Wahl[] = [
+  { v: "20", label: "20 Stunden", ic: <IcClock /> },
+  { v: "30", label: "30 Stunden", ic: <IcClock /> },
+  { v: "40", label: "40 Stunden", ic: <IcBriefcase /> },
+  { v: "50", label: "50 Stunden und mehr", ic: <IcBolt /> },
+];
+// Die Texte (v) liest der Innendienst und die Vorbelegung im Anrufbogen („Ja“/„Nein“, „vorhanden“): nicht umbenennen.
+const SELBST: (Wahl & { modell: "selbststaendig" | "angestellt" | "offen" })[] = [
+  { v: "Ja, Gewerbe vorhanden", label: "Ja, ich habe schon ein Gewerbe", ic: <IcCheck />, modell: "selbststaendig" },
+  { v: "Ja, meldet Gewerbe an", label: "Ja, ich melde eins an", ic: <IcFile />, modell: "selbststaendig" },
+  { v: "Unsicher, bitte erklären", label: "Ich bin unsicher, erklärt es mir", ic: <IcLayers />, modell: "offen" },
+  { v: "Nein, nur Festanstellung", label: "Nein, nur Festanstellung", ic: <IcBriefcase />, modell: "angestellt" },
 ];
 const MOBIL: Wahl[] = [
   { v: "Führerschein und eigenes Auto", label: "Ja, und ein eigenes Auto", ic: <IcCar /> },
@@ -41,7 +52,7 @@ const START: (Wahl & { tage: number })[] = [
 const UMKREIS = [["15", "15 km"], ["30", "30 km"], ["50", "50 km"], ["100", "100 km"], ["999", "Ganz Deutschland"]];
 const ZEITEN = ["Jederzeit", "Vormittags", "Nachmittags", "Abends"];
 
-type Antworten = Partial<Record<"detail" | "rolle" | "erfahrung" | "umfang" | "mobilitaet" | "start", string>>;
+type Antworten = Partial<Record<"detail" | "rolle" | "erfahrung" | "stunden" | "selbststaendig" | "mobilitaet" | "start", string>>;
 type Kontakt = { vorname: string; nachname: string; telefon: string; email: string; website: string };
 
 const melde = (event: string, daten: Record<string, unknown> = {}) => {
@@ -55,6 +66,8 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
   const [branche, setBranche] = useState<BrancheId>("pv");
   const [offen, setOffen] = useState(false);
   const [a, setA] = useState<Antworten>({});
+  const [zuWenig, setZuWenig] = useState(false);
+  const [alter, setAlter] = useState(25);
   const [plz, setPlz] = useState("");
   const [umkreis, setUmkreis] = useState("30");
   const [zeit, setZeit] = useState("Jederzeit");
@@ -68,7 +81,7 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
 
   // Zurück-Taste des Handys geht eine Frage zurück statt von der Seite weg
   useEffect(() => {
-    const zurueck = (e: PopStateEvent) => setN(typeof e.state?.mv === "number" ? e.state.mv : 0);
+    const zurueck = (e: PopStateEvent) => { setZuWenig(false); setN(typeof e.state?.mv === "number" ? e.state.mv : 0); };
     window.addEventListener("popstate", zurueck);
     return () => window.removeEventListener("popstate", zurueck);
   }, []);
@@ -127,7 +140,9 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
       branche: offen ? "Offen für alles" : b.label,
       arbeitsweise: a.rolle ?? null,
       erfahrung: a.erfahrung ?? null,
-      umfang: a.umfang ?? null,
+      stunden_pro_woche: Number(a.stunden) || null,
+      selbststaendig: a.selbststaendig ?? null,
+      alter,
       fuehrerschein_auto: a.mobilitaet ?? null,
       start: a.start ?? null,
       am_besten_erreichbar: zeit,
@@ -143,7 +158,8 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
           vorname: k.vorname.trim(), nachname: k.nachname.trim(), telefon: k.telefon.trim(), email: k.email.trim(), website: k.website,
           plz, umkreis_km: Number(umkreis),
           erfahrung_jahre: ERFAHRUNG.find((x) => x.v === a.erfahrung)?.jahre ?? 0,
-          branchen: offen ? [] : [b.speichern],
+          wunsch_branchen: offen ? [] : [b.slug],
+          arbeitsmodell: SELBST.find((x) => x.v === a.selbststaendig)?.modell ?? null,
           fuehrerschein: (a.mobilitaet ?? "").startsWith("Führerschein"),
           verfuegbar_ab: d.toISOString().slice(0, 10),
           einwilligung: ok, stelle: stelle ?? null, quiz, tracking: leseTracking(),
@@ -215,6 +231,7 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
           <h2>Kurz beantwortet</h2>
           <div className="fu__faq">
             <details><summary>Brauche ich Erfahrung?</summary><p>Nein. Viele unserer Partner suchen ausdrücklich Quereinsteiger, zum Beispiel aus Gastro, Handwerk, Einzelhandel oder Pflege.</p></details>
+            <details><summary>Bin ich angestellt oder selbstständig?</summary><p>Meistens selbstständig als Handelsvertreter auf Provision. Wir erklären dir am Telefon, was das für dich bedeutet, bevor du dich entscheidest.</p></details>
             <details><summary>Kostet mich das etwas?</summary><p>Nein. Fragebogen, Telefonat, Vorbereitung und Vermittlung sind für dich komplett kostenlos.</p></details>
             <details><summary>Erfährt mein Chef davon?</summary><p>Nein. Dein Profil geht zuerst ohne Namen und Kontaktdaten an passende Partner.</p></details>
             <details><summary>Wie geht es danach weiter?</summary><p>Wir rufen dich an, lernen dich kennen und suchen die Vertriebe raus, die zu dir passen.</p></details>
@@ -294,10 +311,31 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
           {wahl("erfahrung", ERFAHRUNG)}
           <Info t="Klappt das auch ohne Erfahrung?"><b>Ja.</b> Viele unserer Partner suchen ausdrücklich Quereinsteiger. Mit Ehrgeiz und Zuverlässigkeit kommst du weiter als mit einem perfekten Lebenslauf.</Info>
         </>}
-        {s === "umfang" && <>
-          {H("Wie viel Zeit willst du investieren?")}
-          {wahl("umfang", UMFANG)}
+        {s === "stunden" && zuWenig && <>
+          {H("Das passt leider nicht zusammen.", `Unsere Partner suchen Leute, die mindestens ${MINDEST_STUNDEN} Stunden pro Woche arbeiten können. Mit ${a.stunden} Stunden können wir dich gerade nicht vermitteln.`)}
+          <button type="button" className="btn btn--gold quiz__weiter" onClick={() => danach(() => { setZuWenig(false); setA((x) => ({ ...x, stunden: String(MINDEST_STUNDEN) })); })}>Doch, {MINDEST_STUNDEN} Stunden gehen <Pfeil /></button>
+          <p className="fu__klein">Ändert sich deine Situation? Dann komm jederzeit wieder. Wir haben nichts von dir gespeichert.</p>
+        </>}
+        {s === "stunden" && !zuWenig && <>
+          {H("Wie viele Stunden pro Woche kannst du arbeiten?")}
+          <div className="optionen">
+            {STUNDEN.map((o) => (
+              <button key={o.v} type="button" className="option" aria-pressed={a.stunden === o.v} onClick={() => {
+                if (Number(o.v) >= MINDEST_STUNDEN) return nimm("stunden", o.v);
+                setA((x) => ({ ...x, stunden: o.v }));
+                setZuWenig(true);
+                melde("funnel_ausgefiltert", { grund: "stunden", stunden: Number(o.v) });
+              }}>
+                <span className="option__emoji" aria-hidden="true">{o.ic}</span><span>{o.label}</span>
+              </button>
+            ))}
+          </div>
           <Info t={neu ? "Quereinsteiger? Genau dafür gibt es uns." : "Du bringst schon Erfahrung mit. Stark."}>{neu ? "Vor deinem ersten Tag bekommst du kostenlos unsere Masterclass. Danach läufst du mit erfahrenen Leuten mit, bis du sicher bist." : "Dann achten wir besonders auf Provisionsmodell, Aufstieg und Produkt, damit sich der Wechsel für dich wirklich lohnt."} Nebenbei am Feierabend vermitteln wir nicht.</Info>
+        </>}
+        {s === "selbststaendig" && <>
+          {H("Im Vertrieb startest du meist selbstständig auf Provision. Passt das für dich?")}
+          {wahl("selbststaendig", SELBST)}
+          <Info t="Was heißt das genau?">Du arbeitest als Handelsvertreter auf eigene Rechnung. Du bekommst Provision statt eines festen Gehalts und kümmerst dich selbst um Gewerbe, Steuern und Krankenversicherung. Eine kleine Rücklage für die ersten Wochen hilft. Wir gehen das am Telefon in Ruhe mit dir durch.</Info>
         </>}
         {s === "mobilitaet" && <>
           {H("Hast du einen Führerschein?")}
@@ -308,6 +346,18 @@ export function Funnel({ stelle, stelleTitel }: { stelle?: string; stelleTitel?:
           {H("Wann kannst du loslegen?")}
           {wahl("start", START)}
           <Info t="So geht es nach dem Fragebogen weiter"><Ablauf /></Info>
+        </>}
+        {s === "alter" && <>
+          {H("Wie alt bist du?")}
+          <form onSubmit={(e) => { e.preventDefault(); danach(() => {}); }}>
+            <div className="fu__alter">
+              <output htmlFor="alter">{alter}{alter === 70 ? "+" : ""}<small> Jahre</small></output>
+              <input id="alter" type="range" min={18} max={70} value={alter} aria-label="Dein Alter" onChange={(e) => setAlter(Number(e.target.value))} />
+              <div aria-hidden="true"><span>18</span><span>70+</span></div>
+            </div>
+            <button type="submit" className="btn btn--gold quiz__weiter">Weiter <Pfeil /></button>
+          </form>
+          <Info t="Bin ich zu jung oder zu alt?">Nein. Ab 18 ist alles dabei. Im Vertrieb zählt, was du kannst und willst.</Info>
         </>}
         {s === "ort" && <>
           {H("Wo wohnst du?", "Damit du nicht quer durchs Land fahren musst.")}

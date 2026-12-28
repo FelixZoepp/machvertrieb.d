@@ -34,6 +34,8 @@ export async function POST(req: NextRequest) {
     umkreis_km: b.umkreis_km,
     erfahrung_jahre: b.erfahrung_jahre,
     branchen: Array.isArray(b.branchen) ? b.branchen.slice(0, 6) : [],
+    wunsch_branchen: Array.isArray(b.wunsch_branchen) ? b.wunsch_branchen.slice(0, 5) : [],
+    arbeitsmodell: typeof b.arbeitsmodell === "string" ? b.arbeitsmodell : null,
     fuehrerschein: !!b.fuehrerschein,
     verfuegbar_ab: b.verfuegbar_ab || null,
     einwilligung: b.einwilligung === true,

@@ -13,13 +13,14 @@ export const MOTIVE: { v: Motiv; label: string; bild: string }[] = [
 
 export const BETRAEGE = [3000, 5000, 8000, 10000, 15000];
 
+// slug = Branche im Vertriebskader (Wunschbranche für die Zuordnung).
 // BEISPIELWERTE: Provision je Abschluss und Gespräche je Abschluss. Hier zentral anpassen, die Rechnung zieht überall nach.
-export const BRANCHEN: { id: BrancheId; label: string; speichern: string; provision: number; einzahl: string; mehrzahl: string; gespraeche: number; gespraech: string; satz: string }[] = [
-  { id: "pv", label: "Photovoltaik", speichern: "Photovoltaik", provision: 2000, einzahl: "verkaufte Anlage", mehrzahl: "verkaufte Anlagen", gespraeche: 4, gespraech: "Beratungstermine", satz: "Wenige Kunden, dafür große Provisionen. Du berätst Hausbesitzer in Ruhe bei ihnen zu Hause." },
-  { id: "glasfaser", label: "Glasfaser", speichern: "Glasfaser & Telekommunikation", provision: 180, einzahl: "Vertrag", mehrzahl: "Verträge", gespraeche: 6, gespraech: "Gespräche", satz: "Viele Kunden, viele Provisionen. Ideal, wenn du schnell Ergebnisse sehen willst." },
-  { id: "energie", label: "Strom & Gas", speichern: "Energie", provision: 160, einzahl: "Vertrag", mehrzahl: "Verträge", gespraeche: 5, gespraech: "Gespräche", satz: "Jeder Haushalt braucht es. Überschaubare Provisionen, dafür viele Abschlüsse." },
-  { id: "versicherung", label: "Versicherung", speichern: "Versicherung & Finanzen", provision: 1000, einzahl: "Abschluss", mehrzahl: "Abschlüsse", gespraeche: 3, gespraech: "Beratungen", satz: "Du baust dir einen Kundenstamm auf und berätst Menschen langfristig." },
-  { id: "immobilien", label: "Immobilien", speichern: "Immobilien", provision: 5000, einzahl: "Vermittlung", mehrzahl: "Vermittlungen", gespraeche: 8, gespraech: "Beratungen", satz: "Sehr wenige Abschlüsse, dafür sehr große. Du brauchst Geduld und Vertrauen." },
+export const BRANCHEN: { id: BrancheId; label: string; slug: string; provision: number; einzahl: string; mehrzahl: string; gespraeche: number; gespraech: string; satz: string }[] = [
+  { id: "pv", label: "Photovoltaik", slug: "pv", provision: 2000, einzahl: "verkaufte Anlage", mehrzahl: "verkaufte Anlagen", gespraeche: 4, gespraech: "Beratungstermine", satz: "Wenige Kunden, dafür große Provisionen. Du berätst Hausbesitzer in Ruhe bei ihnen zu Hause." },
+  { id: "glasfaser", label: "Glasfaser", slug: "telekom", provision: 180, einzahl: "Vertrag", mehrzahl: "Verträge", gespraeche: 6, gespraech: "Gespräche", satz: "Viele Kunden, viele Provisionen. Ideal, wenn du schnell Ergebnisse sehen willst." },
+  { id: "energie", label: "Strom & Gas", slug: "strom_gas", provision: 160, einzahl: "Vertrag", mehrzahl: "Verträge", gespraeche: 5, gespraech: "Gespräche", satz: "Jeder Haushalt braucht es. Überschaubare Provisionen, dafür viele Abschlüsse." },
+  { id: "versicherung", label: "Versicherung", slug: "finanzen", provision: 1000, einzahl: "Abschluss", mehrzahl: "Abschlüsse", gespraeche: 3, gespraech: "Beratungen", satz: "Du baust dir einen Kundenstamm auf und berätst Menschen langfristig." },
+  { id: "immobilien", label: "Immobilien", slug: "sonstige", provision: 5000, einzahl: "Vermittlung", mehrzahl: "Vermittlungen", gespraeche: 8, gespraech: "Beratungen", satz: "Sehr wenige Abschlüsse, dafür sehr große. Du brauchst Geduld und Vertrauen." },
 ];
 
 export const eur = (n: number) => `${n.toLocaleString("de-DE")} €`;

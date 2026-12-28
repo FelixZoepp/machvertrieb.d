@@ -4,7 +4,7 @@ import { IcBriefcase, IcCheck, IcPin, IcShield, IcStar } from "@/components/icon
 const ANGEBOTE = [
   { logo: "major", titel: "Glasfaser-Berater (m/w/d)", ort: "Berlin-Mitte · 6 km", art: "Vollzeit", match: 96, vorteile: ["Viele Provisionen", "Einarbeitung im Team"] },
   { logo: "salesfocus", titel: "Energieberater Strom & Gas", ort: "Berlin-Pankow · 9 km", art: "Vollzeit", match: 91, vorteile: ["Feste Termine", "Wöchentliche Abrechnung"] },
-  { logo: "despos", titel: "Solar-Berater im Außendienst", ort: "Potsdam · 24 km", art: "Teilzeit möglich", match: 87, vorteile: ["Große Provisionen", "Firmenwagen möglich"] },
+  { logo: "despos", titel: "Solar-Berater im Außendienst", ort: "Potsdam · 24 km", art: "Vollzeit", match: 87, vorteile: ["Große Provisionen", "Firmenwagen möglich"] },
 ];
 
 export function VermittlungScreen() {

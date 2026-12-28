@@ -46,7 +46,7 @@ const FAQ = [
   { q: "Woher weiß ich, dass der Vertrieb seriös ist?", a: "Jeder Partner muss durch unseren Check: Produkt, Provisionsmodell, Auszahlung, Einarbeitung und wie lange Leute dort bleiben. Felix und sein Team arbeiten täglich mit Vertrieben und wissen, wer seine Leute fair behandelt." },
   { q: "Werden die Provisionen wirklich ausgezahlt?", a: "Unsere Partner verpflichten sich zu klarer, pünktlicher Abrechnung. Du weißt vor dem Start, wofür du wie viel bekommst. Hält sich ein Partner nicht daran, arbeiten wir nicht mehr mit ihm." },
   { q: "Was verdient man im Vertrieb?", a: "Das hängt von der Art des Vertriebs, deinem Einsatz und deinem Partner ab. Manche zahlen viele kleinere Provisionen, andere wenige große, manche ein Fixum plus Provision. Im Telefonat sagen wir dir ehrlich, was in deinem Fall realistisch ist." },
-  { q: "Geht das auch nebenberuflich?", a: "Nein. Unsere Partner suchen Leute, die es ernst meinen: Vollzeit oder Teilzeit." },
+  { q: "Geht das auch nebenberuflich?", a: "Nein. Unsere Partner suchen Leute, die es ernst meinen: mindestens 40 Stunden pro Woche." },
   { q: "Warum soll ich mich nicht einfach selbst bewerben?", a: "Weil du dann oft nicht weißt, woran du bist. Viele verspielen ihre Chance im falschen Vertrieb. Über uns bekommst du geprüfte Partner, eine Vorbereitung und mehrere Angebote zur Auswahl." },
   { q: "Bekommt mein Chef oder jemand anderes meine Daten?", a: "Nein. Dein Profil geht zuerst ohne Namen und Kontaktdaten an passende Partner. Erst wenn einer dich kennenlernen möchte und du einverstanden bist, bringen wir euch zusammen." },
   { q: "Kostet mich das etwas?", a: "Nein. Fragebogen, Telefonat, Vorbereitung und Vermittlung sind für dich komplett kostenlos." },
@@ -69,7 +69,7 @@ export default function Home() {
               <li><IcCheck />Geprüfte Partner aus unserem Netzwerk, kein Scam</li>
               <li><IcCheck />Kostenlose Vorbereitung, bevor du startest</li>
               <li><IcCheck />Mehrere Angebote, du entscheidest</li>
-              <li><IcCheck />Vollzeit oder Teilzeit, in deiner Region</li>
+              <li><IcCheck />Vollzeit, in deiner Region</li>
             </ul>
             <div><Link href="/bewerben" className="btn btn--brand">Jetzt Vertrieb finden, der zu mir passt <Pfeil /></Link></div>
             <small className="hero2__hinweis">Möglich, nicht garantiert: Was du verdienst, hängt von dir und deinem Einsatz ab.</small>

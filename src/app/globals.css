@@ -1549,3 +1549,9 @@ body:has(.fu__karte) .footer__grid { grid-template-columns: 1fr; } body:has(.fu_
 .prose img { display: block; width: 100%; height: auto; border-radius: 20px; }
 .artikel-karte__bild { width: 100%; height: auto; border-radius: 14px; margin-bottom: 6px; }
 @media (max-width: 720px) { .av { margin: 22px 0; } .av__bild { border-radius: 20px; } .av__start i { width: 60px; height: 60px; bottom: 21%; box-shadow: 0 0 0 7px rgba(243,213,139,0.22); } .av__start i svg { width: 28px; height: 28px; } .av__start span { font-size: 14px; } .av__cta { flex-direction: column; align-items: stretch; } .av__kapitel ol { grid-template-columns: 1fr; } }
+
+/* Funnel: Alters-Regler */
+.fu__alter output { display: block; text-align: center; font-size: 56px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fu__alter output small { font-size: 18px; font-weight: 600; color: var(--muted); }
+.fu__alter input { width: 100%; height: 44px; margin-top: 10px; accent-color: var(--brand); cursor: pointer; touch-action: pan-y; }
+.fu__alter div { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }

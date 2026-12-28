@@ -93,7 +93,7 @@ const SAEULEN = [
 const PASST = [
   "Du willst mehr verdienen und bist bereit, dafür Gas zu geben",
   "Du kannst gut mit Menschen – Erfahrung im Vertrieb ist kein Muss",
-  "Du willst Vollzeit oder Teilzeit durchstarten",
+  "Du willst in Vollzeit durchstarten, mindestens 40 Stunden pro Woche",
   "Du suchst einen seriösen Vertrieb, der dich richtig einarbeitet",
 ];
 const PASST_NICHT = [
