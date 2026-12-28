@@ -7,8 +7,8 @@ export type Job = {
   company: string;
   branche: "Energie" | "Glasfaser & Telekommunikation" | "Photovoltaik" | "Versicherung & Finanzen" | "Immobilien";
   ort: string;
-  /** Für Google Jobs: Stadt/Region und Bundesland, oder remote */
-  location: { city?: string; region?: string; remote?: boolean };
+  /** Für Google Jobs: Stadt/Region und Bundesland, leer = deutschlandweit. Remote-Stellen vermitteln wir nicht. */
+  location: { city?: string; region?: string };
   modell: string;
   verdienst?: string;
   highlights: string[];
@@ -94,27 +94,13 @@ export const JOBS: Job[] = [
     company: "Tobias Krohn",
     branche: "Immobilien",
     ort: "Deutschlandweit",
-    location: { remote: true },
+    location: {},
     modell: "Selbstständig, deutschlandweit",
     verdienst: "vierstellige Provision pro Abschluss",
     highlights: ["Quereinsteiger und Vertriebstalente", "Für die Bewerbung kein §34c nötig", "5 kurze Fragen, kein Lebenslauf"],
     summary: "Für Quereinsteiger und Vertriebstalente aus ganz Deutschland im Immobilienvertrieb. Keine Vorerfahrung nötig, Rückruf innerhalb von 48 Stunden.",
     quereinstieg: true,
     datePosted: "2026-11-12",
-  },
-  {
-    slug: "vermittler-immobilien-crowdinvesting-remote",
-    title: "Vermittler Immobilien-Crowdinvesting, Telefon und remote (m/w/d)",
-    company: "Exporo",
-    branche: "Immobilien",
-    ort: "Remote",
-    location: { remote: true },
-    modell: "Telefon, 100 % remote",
-    verdienst: "ca. 750 € Provision pro vermitteltem Kunden",
-    highlights: ["Keine Kaltakquise: bestehende Anleger", "100 % remote", "Nur für erfahrene Vertriebler"],
-    summary: "Du informierst bestehende Anleger telefonisch über neue Immobilienprojekte und vermittelst den Kontakt. Komplett remote, für erfahrene Vertriebler.",
-    quereinstieg: false,
-    datePosted: "2026-11-15",
   },
 ];
 

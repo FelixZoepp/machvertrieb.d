@@ -54,7 +54,6 @@ export const DETAILS: Record<Exclude<Motiv, "geld">, { frage: string; hilfe: str
     optionen: [
       { v: "Meine Zeit selbst einteilen", titel: "Du willst deine Woche selbst planen.", text: "Im Vertrieb zählt das Ergebnis. In vielen Modellen legst du deine Termine so, dass sie zu dir und deinen Kunden passen." },
       { v: "Draußen sein statt im Büro", titel: "Du willst raus aus dem Büro.", text: "Im Außendienst ist jeder Tag anders: neue Menschen, neue Gebiete, Bewegung statt Bürostuhl." },
-      { v: "Von zu Hause arbeiten", titel: "Du willst von zu Hause arbeiten.", text: "Das geht vor allem im Telefonvertrieb. Du sprichst mit Interessenten, machst Termine oder schließt direkt ab." },
       { v: "Kein Deckel beim Verdienst", titel: "Du willst keinen Deckel.", text: "Provision heißt: Dein Einsatz entscheidet. Wer mehr abschließt, verdient mehr, und niemand legt dir eine Obergrenze fest." },
     ],
     punkte: ["Außendienst, Termine oder Telefon: du wählst", "Klare Modelle, die du vor dem Start kennst", "Kein starrer Schichtplan wie im alten Job"],

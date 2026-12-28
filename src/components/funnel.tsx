@@ -15,7 +15,7 @@ const ROLLEN: Wahl[] = [
   { v: "Feste Termine bekommen und abschließen", label: "Termine bekommen und abschließen", ic: <IcTarget />, hint: "Du konzentrierst dich aufs Beraten" },
   { v: "Kunden selbst ansprechen und abschließen", label: "Kunden selbst ansprechen und abschließen", ic: <IcBolt />, hint: "Zum Beispiel an der Haustür, alles in deiner Hand" },
   { v: "Interessenten finden, ohne zu verkaufen", label: "Interessenten finden, ohne zu verkaufen", ic: <IcSignal />, hint: "Ideal zum Reinkommen" },
-  { v: "Am Telefon verkaufen", label: "Am Telefon verkaufen", ic: <IcPhone />, hint: "Oft von zu Hause möglich" },
+  { v: "Am Telefon verkaufen", label: "Am Telefon verkaufen", ic: <IcPhone />, hint: "Im Büro, nicht von zu Hause" },
   { v: "Noch offen", label: "Weiß ich noch nicht", ic: <IcLayers />, hint: "Finden wir zusammen raus" },
 ];
 const ERFAHRUNG: (Wahl & { jahre: number })[] = [
